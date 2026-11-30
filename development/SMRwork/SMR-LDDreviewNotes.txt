@@ -1,0 +1,33 @@
+The PDS sample context dictionary is indended to define a schema for providing basic discovery information describing material samples that are linked to other PDS resources
+
+We do not envision PDS as the registry of record for material samples, rather the PDS records provide summary information about samples to streamline internal references in the PDS system.  Detailed measurement of composition and physical properties of the sample should be in PDS datasets linked to the sample context object.
+
+Reviewing PDS4_SAMP_1M00_1000-REV.xsd:
+
+recommendations:
+
+add name for human label on sample
+add description for free text description of sample.
+
+expand identifier schema to include
+	code-- the identifer string (MANDATORY)
+	scheme-- the identifier scheme-- dictates syntax of identifier and authority that registers identifiers and assures uniqueness in some scope.
+	url-- a url constructed with the identifier that will resolve on the web to a representation explaining what the identifeir identifies.
+	description-- additional text useful or necessary to understand the identifer (0..1)
+	
+classification vocabularies. 
+	follow SESAR pattern with high level samp:material_provenance and samp:general_material_type to steer searches, 
+	then a 0..* samp:material_classification, that cites a classification system, labels for categories, URIs, and classifier/authority.  Account for curator classifications here.  Links to some possible vocabularies in the annotated xml example.
+	
+Sample description--	
+	in PDS4_SAMP_1M00_1000-REV.xsd there are several description properties with enumerated value spaces.  Structured generic Earth Material is a slippery slope -- gets complicated pretty quick. We wrestled with it in GeoSciML. If you're interested in delving into it section 8.5.2.3 CompoundMaterialDescription  in https://docs.ogc.org/is/16-008/16-008.html is one place to look; the Earth Material Description section in https://doi.org/10.1130/2006.2397(07) is a more narrative description.  
+	The enumerated vocabularies were difficult to figure out, with various inconsistencies and gaps. I've reorganized them in the samp:Sample_Description in the accompanying annotatedInstanceSampleDescription.xml instance example. 
+	In any event, I suspect many of the description properties will not have values; Experience with GeoSciML suggest that the complex data structure will be a barrier to users, as well as figuring out the controlled vocabularies.  Getting a good text description of the sample is more likely, and I suspect will be equally useful for search if there's a free-text index. 
+	Depending on how important it is could add a physicalProperties class; I'd suggest soft typing with property objects that identify the property type, value, and maybe measurement technique, uncertainty.  
+	
+Based on the comments in "Assessment of the PDS4 Sample (SAMP) Local Data Dictionary", I added a Curation section in the annotated example.
+
+I refactored samp:Natural_Sample_Context to have a sampling_event with date, responsible party (collector), Site_Location, method, and some context properties. 
+No changes in samp:Synthetic_Sample_Context
+
+Finally I suggest using Related_Resources for links to parent and child samples, other related samples, datasets describing sample composition (chemical, isotopic, modal mineral), datasets derived from analyzing the sample, links to analog entities.   These would be constructed with a relationship type and a link object (see https://datatracker.ietf.org/doc/rfc8288/), or might have inline objects (like representations of analog entities along the lines of what's in PDS4_SAMP_1M00_1000-REV.xsd)

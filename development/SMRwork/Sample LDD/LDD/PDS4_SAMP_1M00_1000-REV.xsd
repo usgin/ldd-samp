@@ -1,0 +1,918 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <!-- PDS4 XML/Schema for Name Space Id:samp  Version:1.0.0.0 - Thu Oct 08 09:27:04 CEST 2026 -->
+  <!-- Generated from the PDS4 Information Model Version 1.22.0.0 - System Build 14.1 -->
+  <!-- *** This PDS4 product schema is an operational deliverable. *** -->
+  <!--                                                                           -->
+  <!--               Dictionary Stack                                            -->
+  <!-- 1.22.0.0 - pds: - Common Dictionary                                       -->
+  <!-- 1.0.0.0 - samp: - Sample Local Data Dictionary                            -->
+  <!--                                                                           -->
+  <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://pds.nasa.gov/pds4/samp/v1.1"
+    xmlns:samp="http://pds.nasa.gov/pds4/samp/v1.1"
+    xmlns:pds="http://pds.nasa.gov/pds4/pds/v1"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified"
+    version="1.0.0.0">
+ 
+    <xs:import namespace="http://pds.nasa.gov/pds4/pds/v1" 
+      schemaLocation="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1M00.xsd"/>
+ 
+  <xs:annotation>
+    <xs:documentation>
+
+        This is the Sample discipline dictionary LDDIngest file. 
+        
+        Modification history:
+        
+        Version 1.0.0.0, 
+        2026-10-08
+        - Changed the way the name/igsn_identifier of a sample is captured using generic Sample_Identifier class and identifier/identifier_source attributes
+        - Added Synthesis_Protocol class to capture the synthesis_method and pds.description, and removed synthesis_description attribute.
+        - Changed the Synthesis_Facility to use the concepts of the pds.Organization class and moved in Synthesis_Protocol.
+        - Removed name attribute to use pds.name
+        2026-07-06
+        - Adapting to from SAMP to SAMPLE dictionary to remove analytical results, incorporating feedback from PDS Geoscience node and AstroMaterials 
+            - material_weight made optional (not relevant for thin sections, TEM preparations, etc.
+            - Site_Location geographic attributes made optional (when sample is of unknown exact location, meteorites)
+            - added Synthesis_Facility class to capture the facililty synthesizing artificial samples in controlled environment.
+            - added synthesis_method attribute and changed synthesis_process_description for synthesis_method_description.
+            - added "Presence" as abundance_classification for components identified but poorly quantified. 
+        2026-05-14/15
+        - In Bulk_Composition classes, enforce that name and symbol are provided together.
+        - Removed Analogue_Sample_Of/Geological_Context class
+        - Added mandatory Analogue_Sample_Of/geological_formation attribute
+        - Changed cardinality of Analogue_Sample_Of/name, Analogue_Sample_Of/mission_campaign, and Analogue_Sample_Of/mission_name to 0:1
+        - Losen the Natural_Sample_Context/Site_Location to adapt to the case of e.g. meteorites of unknown origin
+        - Added Granularity rule.
+        2026-05-06
+        - Integration of feedback from PHAB
+            - Material_origin replaced by material_formation_pathway
+            - Material_type renamed to material_constitution
+            - New category material_type relates to the form of the sample: is it a section, a rock etc.
+            - Typo fixes
+            - Changed number of attributes possible for solid_sample_type to unbounded (eg: sandstone-siltstone sediments)
+            - Added hydrothermal context to sampling_site_context
+            - In order to homogeneize the list with achondrites falling under igneous samples, chondrites have been renamed Primitive Solar System Material and irons as Deep Planetary Interior Material
+            - Added hammering specification to sample method
+            - Extended possible attribute list in grain_sorting
+            - Extended possible attribute list in mineral_type
+        2026-03-02
+        - Creation of the Sample_Identification class and edits of the Analogue_Sample_Of class (Geological_Context added). 
+        2026-02-27
+        - Futher modifications of the dictionary (generalisation of attributes) and creation of validation rules 
+        2026-02-19
+        - Implementation of PHAB feedback and generalisation of attributes
+        2025-06-24
+        - First version
+    
+    </xs:documentation>
+  </xs:annotation>
+ 
+  <xs:element name="Sample" type="samp:Sample"> </xs:element>
+
+  <xs:complexType name="Analogue_Sample_Of">
+    <xs:annotation>
+      <xs:documentation>The Analogue_Sample_Of class allows to document
+        features of terrestrial natural or synthetic sample that match
+        features of a sample or place on other planetary
+        body.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="geological_formation" type="samp:geological_formation" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="name" type="pds:name" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="planetary_body" type="samp:planetary_body" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="analogue_feature" type="samp:analogue_feature" minOccurs="1" maxOccurs="unbounded"> </xs:element>
+      <xs:element name="mission_name" type="samp:mission_name" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="mission_campaign" type="samp:mission_campaign" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:analogue_feature = ('Biosignatures', 'Formation process', 'Geochemical composition', 'Mechanical properties/engineering constraints', 'Mineral composition', 'Organic content', 'Texture')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Bulk_Composition">
+    <xs:annotation>
+      <xs:documentation>The Bulk_Composition class allows to capture the
+        mineralogical, elemental, isotopic, or organic composition of a
+        sample as a bulk.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Mineral_Composition" type="samp:Mineral_Composition" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Elemental_Composition" type="samp:Elemental_Composition" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Isotopic_Composition" type="samp:Isotopic_Composition" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Organic_Composition" type="samp:Organic_Composition" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Element">
+    <xs:annotation>
+      <xs:documentation> The Element class allows to identify an element
+        and its weight percent in a sample. An element name and/or
+        symbol can be provided, in addition to an abundance in the form
+        of weight percent and/or volume percent and/or classification.
+        </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="pds:name" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="symbol" type="samp:symbol" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_weight_percent" type="samp:abundance_weight_percent" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_volume_percent" type="samp:abundance_volume_percent" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_classification" type="samp:abundance_classification" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:abundance_classification = ('Major', 'Minor', 'Presence', 'Trace')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Elemental_Composition">
+    <xs:annotation>
+      <xs:documentation>The Elemental_Composition class allows to
+        identify the bulk elemental composition of a
+        sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Element" type="samp:Element" minOccurs="1" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Geological_Context">
+    <xs:annotation>
+      <xs:documentation>The Geological_Context class allows to document
+        the geological context associated to a sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="sampling_site_context" type="samp:sampling_site_context" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="geological_formation" type="samp:geological_formation" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="geological_province" type="samp:geological_province" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="age" type="samp:age" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:sampling_site_context = ('Alteration front', 'Deltaic deposit', 'Epiclastic deposits', 'Evaporitic layer', 'Fluvial deposit', 'Glacial deposit', 'Hydrothermal deposit', 'Igneous intrusion', 'Lacustrine deposit', 'Lava flow', 'Marine deposit', 'Metamorphic complex', 'Pyroclastic deposit', 'Sand sheet', 'Sedimentary layer', 'Weathering front')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Granularity">
+    <xs:annotation>
+      <xs:documentation>The Granularity class allows to document the
+        granularity of a sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="grain_size" type="samp:grain_size" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="grain_sorting" type="samp:grain_sorting" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="grain_shape" type="samp:grain_shape" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:grain_size = ('Coarse-clastic', 'Coarse-grained', 'Fine-clastic', 'Fine-grained', 'Glassy', 'Medium-clastic', 'Medium-grained', 'Very coarse-grained')"/> -->
+    <!-- <xs:assert test="samp:grain_sorting = ('Equigranular', 'Inequigranular', 'Lithic fragments', 'Moderately-sorted', 'Monomineral', 'Polymineral', 'Poorly-sorted', 'Very Poorly-sorted', 'Very well-sorted', 'Well-sorted')"/> -->
+    <!-- <xs:assert test="samp:grain_shape = ('Angular', 'Rounded', 'Sub-angular', 'Sub-rounded')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Isotope">
+    <xs:annotation>
+      <xs:documentation> The Isotope class allows to capture the
+        isotopic composition of a sample. An isotope name and/or symbol
+        can be provided, in addition to an abundance in the form of
+        weight percent and/or volume percent and/or classification.
+        </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="pds:name" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="symbol" type="samp:symbol" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_weight_percent" type="samp:abundance_weight_percent" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_volume_percent" type="samp:abundance_volume_percent" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_classification" type="samp:abundance_classification" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:abundance_classification = ('Major', 'Minor', 'Presence', 'Trace')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Isotopic_Composition">
+    <xs:annotation>
+      <xs:documentation>The Isotopic_Composition class allows to
+        identify the isotopic composition of a sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Isotope" type="samp:Isotope" minOccurs="1" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Mineral">
+    <xs:annotation>
+      <xs:documentation> The Mineral class allows to identify a the
+        mineral types and phases present in a sample. A mineral name
+        and/or symbol (according to the IMA-CNMNC approved mineral
+        symbols) and type can be provided, in addition to an abundance
+        in the form of weight percent and/or volume percent and/or
+        classification. </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="pds:name" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="symbol" type="samp:symbol" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="mineral_type" type="samp:mineral_type" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_weight_percent" type="samp:abundance_weight_percent" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_volume_percent" type="samp:abundance_volume_percent" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_classification" type="samp:abundance_classification" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:mineral_type = ('1:1 Clay Mineral subgroup', '2:1 Clay Mineral subgroup', 'Alkali Feldspar series', 'Allanite group', 'Amphibole group', 'Anhydrous Carbonate', 'Anhydrous Sulfate', 'Arsenate', 'Borate', 'Ca Pyroxene subgroup', 'Carbide', 'Carbonate', 'Carbonate with Hydroxyl or Halogen', 'Chromate', 'Clay Mineral group', 'Diaplectic Glass', 'Epidote group', 'Feldspar group', 'Feldspathoid', 'Garnet group', 'Halide', 'High Pressure Polymorph', 'Hydrated Carbonate', 'Hydrocarbon', 'Hydrous and Hydrated Sulfate', 'Hydroxide', 'Low-Ca Pyroxene subgroup', 'Mica group', 'Molybdate', 'Native element', 'Nitrate', 'Nitride', 'Olivine group', 'Oxide', 'Phosphate', 'Phosphate with H2O', 'Phosphate with additional ions other than H2O', 'Phosphate without additional ions', 'Phosphide', 'Phyllosilicate group', 'Plagioclase Feldspar series', 'Pyroxene group', 'Pyroxenoid group', 'Salt of organic acid', 'Selenate', 'Serpentine group', 'Silica group', 'Silicide', 'Spinel', 'Sulfate', 'Sulfide', 'Sulfosalt', 'Tellurate', 'Tourmaline group', 'Unclassified', 'X2O Oxide', 'X2O3 Oxide', 'XO Oxide', 'XO2 Oxide', 'Zeolite', 'Zircon group')"/> -->
+    <!-- <xs:assert test="samp:abundance_classification = ('Major', 'Minor', 'Presence', 'Trace')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Mineral_Composition">
+    <xs:annotation>
+      <xs:documentation>The Mineral_Composition class allows to identify
+        the mineral families present in a sample and their relative
+        abundances.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Mineral" type="samp:Mineral" minOccurs="1" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Natural_Sample_Context">
+    <xs:annotation>
+      <xs:documentation>The Natural_Sample_Context class allows to
+        document the provenance of a sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="sampling_date" type="samp:sampling_date" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="sampling_method" type="samp:sampling_method" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="Site_Location" type="samp:Site_Location" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Geological_Context" type="samp:Geological_Context" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:sampling_method = ('Float rock', 'From outcrop', 'From tallus', 'Manual Hammer')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Organic_Composition">
+    <xs:annotation>
+      <xs:documentation>The Organic_Composition class allows to identify
+        the organic composition of a sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Organic_Molecule" type="samp:Organic_Molecule" minOccurs="1" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Organic_Molecule">
+    <xs:annotation>
+      <xs:documentation> The Organic class allows to capture the organic
+        composition of a sample. A organic molecule name and/or symbol
+        can be provided, in addition to an abundance in the form of
+        weight percent and/or volume percent and/or classification.
+        </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="pds:name" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="symbol" type="samp:symbol" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_weight_percent" type="samp:abundance_weight_percent" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_volume_percent" type="samp:abundance_volume_percent" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="abundance_classification" type="samp:abundance_classification" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:abundance_classification = ('Major', 'Minor', 'Presence', 'Trace')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Sample">
+    <xs:annotation>
+      <xs:documentation>Sample master class of the Sample
+        dictionary</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Sample_Identification" type="samp:Sample_Identification" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="Sample_Classification" type="samp:Sample_Classification" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="Sample_Characteristics" type="samp:Sample_Characteristics" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Natural_Sample_Context" type="samp:Natural_Sample_Context" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Synthetic_Sample_Context" type="samp:Synthetic_Sample_Context" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Analogue_Sample_Of" type="samp:Analogue_Sample_Of" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Sample_Characteristics">
+    <xs:annotation>
+      <xs:documentation>The Sample_Composition class allows to capture
+        the mineralogical and elemental composition, as well as the
+        sample textural properties</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Bulk_Composition" type="samp:Bulk_Composition" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Texture" type="samp:Texture" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Sample_Classification">
+    <xs:annotation>
+      <xs:documentation> The Sample_Classification is to be used to
+        capture the classification of a sample. </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="material_state" type="samp:material_state" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="material_constitution" type="samp:material_constitution" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="Solid_Sample" type="samp:Solid_Sample" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:material_state = ('Fluid', 'Solid')"/> -->
+    <!-- <xs:assert test="samp:material_constitution = ('Atmospheric', 'Liquid', 'Regolith', 'Rock', 'Single Particle')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Sample_Identification">
+    <xs:annotation>
+      <xs:documentation>The Sample_Identification class captures the
+        high-level identification information for a given
+        sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Sample_Identifiers" type="samp:Sample_Identifiers" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="material_formation_pathway" type="samp:material_formation_pathway" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="material_provenance" type="samp:material_provenance" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="material_type" type="samp:material_type" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="material_weight" type="samp:material_weight" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:material_formation_pathway = ('Natural', 'Synthetic')"/> -->
+    <!-- <xs:assert test="samp:material_provenance = ('Collected Sample', 'Laboratory', 'Meteorite', 'Returned Sample')"/> -->
+    <!-- <xs:assert test="samp:material_type = ('Core', 'Core Piece', 'Inclusion', 'Rock', 'Rock Powder', 'TEM section', 'Thin Section')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Sample_Identifier">
+    <xs:annotation>
+      <xs:documentation> The Sample_Identifier is to be used to capture
+        the identifier of a sample using a sample identifier and the
+        identifier source (IGSN, project, ...). </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="identifier" type="samp:identifier" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="identifier_source" type="samp:identifier_source" minOccurs="1" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:identifier_source = ('IGSN', 'Project')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Sample_Identifiers">
+    <xs:annotation>
+      <xs:documentation> The Sample_Identifiers is to be used to capture
+        one or more persistent identifier of a sample.
+        </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Sample_Identifier" type="samp:Sample_Identifier" minOccurs="1" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Site_Location">
+    <xs:annotation>
+      <xs:documentation>The Site_Location class allows to document the
+        location where a sample has been geographically
+        collected.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="planetary_body" type="samp:planetary_body" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="longitude" type="samp:longitude" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="latitude" type="samp:latitude" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="coordinate_reference_system" type="samp:coordinate_reference_system" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="positive_longitude_direction" type="samp:positive_longitude_direction" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="elevation" type="samp:elevation" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="depth" type="samp:depth" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:positive_longitude_direction = ('East', 'West')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Solid_Sample">
+    <xs:annotation>
+      <xs:documentation> The Solid_Sample class is to be used to capture
+        a classification and a type related to a solid sample.
+        </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="solid_sample_classification" type="samp:solid_sample_classification" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="solid_sample_type" type="samp:solid_sample_type" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:solid_sample_classification = ('Deep Planetary Interior Material', 'Glass', 'Igneous', 'Impactite', 'Metamorphic', 'Mineral', 'Organic', 'Primitive Solar System Material', 'Pyroclastic', 'Sedimentary Compacted', 'Sedimentary Uncompacted', 'Unknown')"/> -->
+    <!-- <xs:assert test="samp:solid_sample_type = ('Amphibolite', 'Andesite', 'Anorthosite', 'Basalt', 'Basaltic Andesite', 'Breccia', 'Carbonaceous Chondrite', 'Chemical Sediment', 'Clastic', 'Conglomerate', 'Diorite', 'Eclogite', 'Gabbro', 'Gneiss', 'Granite', 'Granulite', 'Greenschist', 'Hornblendite', 'Iron Meteorite', 'Laterite', 'Limestone', 'Migmatite', 'Monzonite', 'Mud', 'Mudstone', 'Mylonite', 'Non-Carbonaceous Chondrite', 'Norite', 'Ordinary Chondrite', 'Organogenic Sediment', 'Peridotite', 'Phonolite', 'Phylite', 'Pyroxenite', 'Ryolite', 'Sand', 'Sandstone', 'Schist', 'Serpentinite', 'Siltstone', 'Trachite', 'Trachyandesite', 'Troctolite')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+  <xs:complexType name="Synthesis_Facility">
+    <xs:annotation>
+      <xs:documentation>The Synthesis_Facility class allows to record
+        the facility or facilities that created the synthetic
+        sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Organization" type="pds:Organization" minOccurs="1" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Synthesis_Protocol">
+    <xs:annotation>
+      <xs:documentation>The Synthesis_protocol class captures the method
+        used to create a synthetic sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="pds:name" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="description" type="pds:description" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="Synthesis_Facility" type="samp:Synthesis_Facility" minOccurs="1" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Synthetic_Sample_Context">
+    <xs:annotation>
+      <xs:documentation>The Synthetic_Sample_Context class allows to
+        document the provenance of a synthetic sample.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Synthesis_Protocol" type="samp:Synthesis_Protocol" minOccurs="1" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Texture">
+    <xs:annotation>
+      <xs:documentation>The Texture class allows to capture the textural
+        information of a sample</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="crystallinity" type="samp:crystallinity" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="crystal_size_relations" type="samp:crystal_size_relations" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="spatial_orientation" type="samp:spatial_orientation" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="deformation" type="samp:deformation" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:element name="Granularity" type="samp:Granularity" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+    <!-- Begin assert statements for schematron - Enumerated Values -->
+    <!-- <xs:assert test="samp:crystallinity = ('Amorphous', 'Aphanitic', 'Crystalline', 'Fibroblastic', 'Granoblastic', 'Holocrystalline', 'Hyaloclastic', 'Hypocrystalline', 'Hypohyaline', 'Lepidoblastic', 'Lithoclastic', 'Monomict', 'Polymict')"/> -->
+    <!-- <xs:assert test="samp:crystal_size_relations = ('Cemented', 'Equigranular', 'Heterogranular', 'Matrix-filled', 'Ophitic', 'Phyric', 'Poikilitic', 'Porphyric', 'Porphyroblastic')"/> -->
+    <!-- <xs:assert test="samp:spatial_orientation = ('Foliated', 'Imbrycation', 'Laminated', 'Linear', 'Massive', 'Miarolitic', 'Planar', 'Schist')"/> -->
+    <!-- <xs:assert test="samp:deformation = ('Brecciated', 'Cataclastic')"/> -->
+    <!-- End assert statements for schematron - Enumerated Values -->
+  </xs:complexType>
+
+    <xs:annotation>
+      <xs:documentation>This section contains the simpleTypes that provide more constraints
+        than those at the base data type level. The simpleTypes defined here build on the base data
+        types. This is another component of the common dictionary and therefore falls within the
+        common namespace.
+      </xs:documentation>
+    </xs:annotation>
+
+  <xs:simpleType name="abundance_classification">
+    <xs:annotation>
+      <xs:documentation>Relative abundance classification between:
+        Major, Minor, and Trace.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="abundance_volume_percent">
+    <xs:annotation>
+      <xs:documentation>Abundance in volume percent between 0 and
+        100%.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Real">
+     <xs:minInclusive value="0.0"/>
+     <xs:maxInclusive value="100.0"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="abundance_weight_percent">
+    <xs:annotation>
+      <xs:documentation>Abundance in weight percent between 0 and
+        100%.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Real">
+     <xs:minInclusive value="0.0"/>
+     <xs:maxInclusive value="100.0"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="age">
+    <xs:annotation>
+      <xs:documentation>Crystallization age /sediment formation
+        time/metamorphic age in Ma</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Real">
+     <xs:minInclusive value="0.0"/>
+     <xs:maxInclusive value="1.7976931348623157e308"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="analogue_feature">
+    <xs:annotation>
+      <xs:documentation>Property/feature for the sample was chosen as an
+        analogue.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="coordinate_reference_system">
+    <xs:annotation>
+      <xs:documentation>Coordinate Reference System (CRS) used to
+        provide the sample site coordinates</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="crystal_size_relations">
+    <xs:annotation>
+      <xs:documentation>Crystal size relationship in the
+        sample</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="crystallinity">
+    <xs:annotation>
+<xs:documentation>Crystallinity of the sample</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="deformation">
+    <xs:annotation>
+<xs:documentation>Deformation in the sample</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="depth_WO_Units">
+    <xs:restriction base="pds:ASCII_Real">
+     <xs:minInclusive value="0.0"/>
+     <xs:maxInclusive value="1.7976931348623157e308"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="depth">
+    <xs:annotation>
+      <xs:documentation>Depth at which the sample was collected
+        (positive downward)</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="samp:depth_WO_Units">
+        <xs:attribute name="unit" type="pds:Units_of_Length" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:simpleType name="elevation_WO_Units">
+    <xs:restriction base="pds:ASCII_Real">
+     <xs:minInclusive value="-1.7976931348623157e308"/>
+     <xs:maxInclusive value="1.7976931348623157e308"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="elevation">
+    <xs:annotation>
+      <xs:documentation>Elevation of site where the sample was
+        collected</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="samp:elevation_WO_Units">
+        <xs:attribute name="unit" type="pds:Units_of_Length" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:simpleType name="geological_formation">
+    <xs:annotation>
+      <xs:documentation>Name of the geological formation of
+        sampling</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:UTF8_Text_Collapsed">
+     <xs:minLength value="1"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="geological_province">
+    <xs:annotation>
+      <xs:documentation>Name of the highest-level geological province to
+        which the specific formation is linked</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:UTF8_Text_Collapsed">
+     <xs:minLength value="1"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="grain_shape">
+    <xs:annotation>
+<xs:documentation>Grain shape</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="grain_size">
+    <xs:annotation>
+<xs:documentation>Grain size of the sample</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="grain_sorting">
+    <xs:annotation>
+<xs:documentation>Grain sorting of the sample</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="identifier">
+    <xs:annotation>
+<xs:documentation>Identifier of the sample.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="identifier_source">
+    <xs:annotation>
+      <xs:documentation>The identifier_source attribute provides the
+        origin of the identifier</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="latitude_WO_Units">
+    <xs:restriction base="pds:ASCII_Real">
+     <xs:minInclusive value="-90.0"/>
+     <xs:maxInclusive value="90.0"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="latitude">
+    <xs:annotation>
+      <xs:documentation>Latitude where the sample was
+        collected</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="samp:latitude_WO_Units">
+        <xs:attribute name="unit" type="pds:Units_of_Angle" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:simpleType name="longitude_WO_Units">
+    <xs:restriction base="pds:ASCII_Real">
+     <xs:minInclusive value="-180.0"/>
+     <xs:maxInclusive value="360.0"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="longitude">
+    <xs:annotation>
+      <xs:documentation>Longitude where the sample was
+        collected</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="samp:longitude_WO_Units">
+        <xs:attribute name="unit" type="pds:Units_of_Angle" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:simpleType name="material_constitution">
+    <xs:annotation>
+      <xs:documentation>Constitution of the sample for the
+        classification. Captures whether the sample is a Rock, Regolith,
+        Single Particle, Atmospheric or Liquid sample</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="material_formation_pathway">
+    <xs:annotation>
+      <xs:documentation>The material formation pathway captures whether
+        a sample is synthetic or natural.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="material_provenance">
+    <xs:annotation>
+      <xs:documentation>The material provenance for the sample can be:
+        Meteorite, Returned Sample, Collected Sample, or
+        Laboratory.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="material_state">
+    <xs:annotation>
+      <xs:documentation>Sample material state classification (Solid or
+        Fluid)</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="material_type">
+    <xs:annotation>
+      <xs:documentation>Under which form the sample is available: is it
+        a rock, a chip, a section etc.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="material_weight_WO_Units">
+    <xs:restriction base="pds:ASCII_Real">
+     <xs:minInclusive value="0.0"/>
+     <xs:maxInclusive value="1.7976931348623157e308"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="material_weight">
+    <xs:annotation>
+<xs:documentation>Sample weight in unit of mass</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="samp:material_weight_WO_Units">
+        <xs:attribute name="unit" type="pds:Units_of_Mass" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:simpleType name="mineral_type">
+    <xs:annotation>
+      <xs:documentation>Type, group or a family to which mineral present
+        in the sample belongs.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="mission_campaign">
+    <xs:annotation>
+      <xs:documentation>Mission campaign during which the respective
+        analogue formation was investigated and
+        sampled.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="mission_name">
+    <xs:annotation>
+      <xs:documentation>Name of the mission that investigated the place
+        and retrieved data supporting the analogy of the
+        sample.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="planetary_body">
+    <xs:annotation>
+      <xs:documentation>Name of the planetary body associated to the
+        sampling</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="positive_longitude_direction">
+    <xs:annotation>
+      <xs:documentation>Positive longitude direction used to provide the
+        sample site coordinates.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="sampling_date">
+    <xs:annotation>
+      <xs:documentation>Date at which the sample was
+        collected</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Date_Time_YMD_UTC">
+  <!-- format="YYYY-MM-DDTHH:MM:SS.SSSSSSZ" -->
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="sampling_method">
+    <xs:annotation>
+      <xs:documentation>Sampling method used to extract the
+        sample</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="sampling_site_context">
+    <xs:annotation>
+      <xs:documentation>The sampling_site_context provides geological
+        information regarding the type of geological feature the sample
+        has been collected from.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="solid_sample_classification">
+    <xs:annotation>
+<xs:documentation>Solid sample classification</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="solid_sample_type">
+    <xs:annotation>
+<xs:documentation>Solid sample type definition </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="spatial_orientation">
+    <xs:annotation>
+      <xs:documentation>Spatial orientation in the
+        sample</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:ASCII_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="symbol">
+    <xs:annotation>
+      <xs:documentation>Symbol of the considered component within the
+        class.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:UTF8_Short_String_Collapsed">
+     <xs:minLength value="1"/>
+     <xs:maxLength value="255"/>
+	   </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

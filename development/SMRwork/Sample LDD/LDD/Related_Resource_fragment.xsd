@@ -1,0 +1,130 @@
+  <!-- ===== Related_Resource (draft) ==================================== -->
+  <!-- Add to the samp:Sample sequence:
+       <xs:element name="Related_Resource" type="samp:Related_Resource" minOccurs="0" maxOccurs="1"/> -->
+
+  <xs:complexType name="Related_Resource">
+    <xs:annotation>
+      <xs:documentation>The Related_Resource class groups links from the
+        sample to other resources (documents, data, images, other samples,
+        context products). Each Resource_Link follows the IETF RFC 8288 Web
+        Linking model (context, relation type, target) and the ISO 19115-1
+        MD_AssociatedResource model (associated resource plus
+        association type).</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Resource_Link" type="samp:Resource_Link" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Resource_Link">
+    <xs:annotation>
+      <xs:documentation>A Resource_Link relates the sample (the link
+        context) to one target resource. The relation_type is required. The
+        target is given either by reference (link_label and link_url, as in
+        an RFC 8288 link) or inline, as an embedded object in
+        Inline_Resource.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="relation_type" type="samp:relation_type" minOccurs="1" maxOccurs="1"> </xs:element>
+      <xs:element name="relation_vocabulary" type="samp:relation_vocabulary" minOccurs="0" maxOccurs="1"> </xs:element>
+      <xs:choice minOccurs="1" maxOccurs="1">
+        <xs:sequence>
+          <xs:element name="link_label" type="samp:link_label" minOccurs="1" maxOccurs="1"> </xs:element>
+          <xs:element name="link_url" type="samp:link_url" minOccurs="1" maxOccurs="1"> </xs:element>
+          <xs:element name="media_type" type="samp:media_type" minOccurs="0" maxOccurs="1"> </xs:element>
+          <xs:element name="link_language" type="samp:link_language" minOccurs="0" maxOccurs="1"> </xs:element>
+        </xs:sequence>
+        <xs:element name="Inline_Resource" type="samp:Inline_Resource" minOccurs="1" maxOccurs="1"> </xs:element>
+      </xs:choice>
+      <xs:element name="description" type="pds:description" minOccurs="0" maxOccurs="1"> </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Inline_Resource">
+    <xs:annotation>
+      <xs:documentation>The Inline_Resource class embeds the related
+        resource description directly in the label instead of linking to
+        it. Content is one element from any namespace, validated if its
+        schema is available (processContents="lax").</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:any namespace="##any" processContents="lax" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="relation_type">
+    <xs:annotation>
+      <xs:documentation>Type of relationship from the sample to the target
+        resource. Per RFC 8288 section 2.1, either a registered relation type
+        (lowercase token from the IANA Link Relations registry, e.g.
+        describedby, cite-as, item, collection, related) or an extension
+        relation type given as an absolute URI. ISO 19115-1
+        DS_AssociationTypeCode values (crossReference, largerWorkCitation,
+        isComposedOf, dependency, revisionOf, ...) can be used as extension
+        types by URI, or as tokens with relation_vocabulary set.</xs:documentation>
+    </xs:annotation>
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:pattern value="[a-zA-Z][a-zA-Z0-9.\-]*"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction base="xs:anyURI">
+          <xs:pattern value="[a-zA-Z][a-zA-Z0-9+.\-]*:\S+"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
+  <xs:simpleType name="relation_vocabulary">
+    <xs:annotation>
+      <xs:documentation>Identifier of the vocabulary the relation_type is
+        taken from, e.g.
+        https://www.iana.org/assignments/link-relations/ for IANA registered
+        relation types, or the ISO 19115-1 DS_AssociationTypeCode code list.
+        Omit for IANA registered types and for URI relation
+        types.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:anyURI"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="link_label">
+    <xs:annotation>
+      <xs:documentation>Human-readable label for the link target (RFC 8288
+        title target attribute; ISO 19115-1 CI_Citation title).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="pds:UTF8_Short_String_Collapsed">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="link_url">
+    <xs:annotation>
+      <xs:documentation>URI of the link target (RFC 8288 target IRI;
+        ISO 19115-1 CI_OnlineResource linkage). Should be resolvable; a DOI
+        or other persistent identifier is preferred.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:anyURI">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="media_type">
+    <xs:annotation>
+      <xs:documentation>Expected media type of the target (RFC 8288 type
+        target attribute), e.g. application/pdf, text/csv.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:token">
+      <xs:pattern value="[a-zA-Z0-9!#$&amp;\-\^_.+]+/[a-zA-Z0-9!#$&amp;\-\^_.+]+(\s*;.*)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="link_language">
+    <xs:annotation>
+      <xs:documentation>Language of the target (RFC 8288 hreflang target
+        attribute), as a BCP 47 language tag.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:language"/>
+  </xs:simpleType>

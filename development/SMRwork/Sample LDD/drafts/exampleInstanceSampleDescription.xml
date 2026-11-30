@@ -1,0 +1,389 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<samp:Sample xmlns:pds="http://pds.nasa.gov/pds4/pds/v1" xmlns:samp="http://pds.nasa.gov/pds4/samp/v1.1">
+    <samp:name>Human-friendly label for sample, should be unique in scope of collection</samp:name>
+    <samp:description>Text description of sample. See accompanying discussion</samp:description>
+    <samp:Identifier>
+        <samp:code>e.g. 10.1130/2006.2397(07).  The identifier string that is unique in the scope of the identifier_scheme. If the identifier is a URI, put that here. </samp:code>
+        <samp:identifier_scheme>e.g. IGSN, or https://registry.identifiers.org/registry/doi.  see https://www.iana.org/assignments/uri-schemes, or https://registry.identifiers.org/registry/</samp:identifier_scheme>
+        <samp:identifier_url>URL that will resolve the identifier, e.g. https://doi.org/10.1130/2006.2397(07)</samp:identifier_url>
+        <samp:description>text information to understand identifier</samp:description>
+    </samp:Identifier>
+    <samp:Alternate_Identifiers>
+        <samp:Identifier>
+            <samp:code>the identifier string that is unique in the scope of the identifier_scheme. If the identifier is a URI, put that here. </samp:code>
+            <samp:identifier_scheme>e.g. IGSN.  see https://www.iana.org/assignments/uri-schemes, or https://registry.identifiers.org/registry/</samp:identifier_scheme>
+            <samp:identifier_url>URL that will resolve the identifier, e.g. https://doi.org/</samp:identifier_url>
+            <samp:description>text information to understand identifier</samp:description>
+        </samp:Identifier>
+    </samp:Alternate_Identifiers>
+    <samp:material_provenance> Terrestrial, Meteorite, Laboratory, Extraterrestrial Sample
+        
+    </samp:material_provenance>
+    <samp:object_type> Enumerated: see https://isamples.org/metadata_profile_earth_science/earthenv_materialsampleobject_type.html
+        NOTES:  the kind of object -- what's on the shelf or in the drawer storing the sample.
+        Core, 
+        Core Piece, 
+        Inclusion, 
+        Solid object, , 
+        TEM section , 
+        Thin Section, 
+        Single Particle ,
+        Aggregate . 
+         - Rock Powder
+        ,
+    </samp:object_type>
+    <samp:general_material_type> 
+        
+        Anthropogenic material
+         - Anthropogenic metal material
+         - Other anthropogenic material 
+        Any ice 
+         -Frozen water 
+        Biogenic non-organic material
+        Dispersed media
+        Fluid material
+         - Gaseous material
+         - Liquid water
+         - Non-aqueous liquid material
+        Natural Solid Material
+         - Mineral
+         - Particulate (aerosol)
+         - Rock  
+         - Sediment
+         - Planetary regolith
+        Organic material
+        
+    </samp:general_material_type>
+    <samp:material_classification>
+        <samp:Classification>0..*  Enumerated: 
+        
+            <samp:class_uri>uri for the classifier</samp:class_uri>
+            <samp:classification_authority>
+                person responsible for classification
+            </samp:classification_authority>
+            <samp:classification_basis> explantation for how classified; e.g. visual inspection, thin section analysis, chemical analysis.</samp:classification_basis>
+            <samp:classification_scheme>identifier for vocabulary used in classifcation</samp:classification_scheme>
+            <samp:class_label>
+                Glass ,
+                Igneous , 
+                
+                - Andesite, 
+                - Basalt, 
+                - Basaltic Andesite, 
+                - Phonolite, 
+                - Ryolite, 
+                - Trachyte, 
+                - Trachyandesite, 
+                - Pyroclastic , 
+                
+                - Anorthosite, 
+                - Diorite, 
+                - Gabbro, 
+                - Granite, 
+                - Hornblendite, 
+                - Monzonite, 
+                - Norite, 
+                - Peridotite,
+                - Pyroxenite, 
+                - Troctolite.
+                Metamorphic , ,
+                - Amphibolite, 
+                - Gneiss, 
+                - Eclogite, 
+                - Granulite, 
+                - Greenschist, 
+                - Migmatite, 
+                - Mylonite,
+                - Phyllite, 
+                - Schist, 
+                - Serpentinite, 
+                Clastic , 
+                Sedimentary rock ,
+                - Conglomerate,
+                - Mudstone, 
+                - Sandstone, 
+                - Siltstone,
+                - Limestone, 
+                - 
+                Sediment
+                - Chemical Sediment, 
+                - Organogenic Sediment, 
+                - Mud, 
+                - Sand, 
+                - 
+                Impactite, 
+                Laterite, 
+                Breccia ,
+             
+                Iron Meteorite, 
+                Carbonaceous Chondrite, 
+                Non-Carbonaceous Chondrite, 
+                Ordinary Chondrite, 
+                
+                Unknown, 
+            </samp:class_label>
+        </samp:Classification>
+    </samp:material_classification>
+    <samp:SampleDescription>
+        <samp:crystallinity>
+            Amorphous, 
+            Crystalline,
+            
+            Hypohyaline, 
+            Hypocrystalline, 
+            Holocrystalline, 
+        </samp:crystallinity>
+        <samp:particleOrClastComposition>
+            Hyaloclastic, 
+            Lithoclastic, 
+            
+            Lithic fragments, 
+            Monomict , 
+            Polymict.
+            Monomineral, 
+            Polymineral, 
+        </samp:particleOrClastComposition>
+        <samp:fabric>
+            Planar fabric
+            - Foliated ( fabric is defined by oriented particles in rock)
+            -- Schistose (Lepidoblastic  )
+            -- Gneissic
+            -- Mylonitic
+            - Layered (compositional variations define layers in the rock body; includes gneissic and sedimentary bedding)
+            -- Laminated (thin layering in rock, not necessarily oriented particle alignment)
+            Linear fabric
+            - Fibroblastic, 
+            Massive,
+            - Granoblastic, 
+            Brecciated (rock broken into discrete, visible angular fragments  that are typically separated by matrix, cement, or void space, might be unconsolidated or indurated.), 
+            - Cataclastic (I think the only distinction between brecciated and catataclastic is that cataclastic implies deformation/fault  related genetic process)
+            Imbricated , 
+        </samp:fabric>
+        <samp:grain_size>
+            Aphanitic 
+            Fine-grained,
+            Medium-grained, 
+            Coarse-grained, 
+            Very coarse-grained.
+        </samp:grain_size>
+        <samp:grain_shape> 
+            Angular, 
+            Sub-angular,
+            Sub-rounded.
+            Rounded, 
+            
+            
+            
+        </samp:grain_shape>
+        <samp:grain_sorting>
+            Bimodal grain size ( Porphyric, 
+            Equigranular,  
+            Inequigranular, 
+            Very Poorly-sorted, 
+            Poorly-sorted, 
+            Moderately-sorted, 
+            Well-sorted. 
+            Very well-sorted, 
+            Particle size distribution-- an object with quantitative description of the size distribution statistics
+        </samp:grain_sorting>
+        <samp:physical_properties>
+            
+            Original mass 
+            <samp:material_weight unit="g">50</samp:material_weight>
+            Grain (skeletal) density (MM-ASL NGI suite; porosity derivation)
+            Porosity
+            Uniaxial compressive strength
+            Magnetic susceptibility
+            Reflectance / albedo (Remote sensing ground truth; spectral library link)
+            Thermal conductivity / inertia
+            Consolidation degree  (see http://resource.geosciml.org/classifier/cgi/consolidationdegree)
+            - Cemented, 
+        </samp:physical_properties>
+    </samp:SampleDescription>
+    <samp:Natural_Sample_Context>
+        <samp:Sampling_Event>
+            <samp:sampling_date>1971-12-31T23:59:59Z</samp:sampling_date>
+            <samp:sampling_method> 
+                Enumerated: Float rock, From outcrop, From tallus, Manual Hammer
+            </samp:sampling_method>
+            <samp:collector> pds person or org responsible for the sample collection</samp:collector>
+            <samp:Site_Location>
+                <samp:longitude unit="degree">90</samp:longitude>
+                <samp:latitude unit="degree">0</samp:latitude>
+                <samp:coordinate_reference_system>CRS used for the site coordinates; free text
+                    
+                </samp:coordinate_reference_system>
+                <samp:positive_longitude_direction>
+                    Enumerated: East, West 
+                </samp:positive_longitude_direction>
+                <samp:elevation unit="M">-107</samp:elevation>
+                <samp:depth unit="M">50</samp:depth>
+            </samp:Site_Location>
+        </samp:Sampling_Event>
+        <samp:sampling_site_context>  Enumerated: 
+                Alteration front, 
+                Deltaic deposit, 
+                Epiclastic deposits, 
+                Evaporitic layer, 
+                Fluvial deposit, 
+                Glacial deposit, 
+                Hydrothermal deposit, 
+                Igneous intrusion, 
+                Lacustrine deposit, 
+                Lava flow, 
+                Marine deposit, 
+                Metamorphic complex, 
+                Pyroclastic deposit, 
+                Sand sheet, 
+                Sedimentary layer, 
+                Weathering front
+            </samp:sampling_site_context>
+        <samp:planetary_body>  Planetary body where the sample was collected; the only required Site_Location attribute (coordinates are optional, e.g. for meteorites of unknown origin) 
+        </samp:planetary_body>
+        <samp:geological_formation>Name of the geological formation of sampling
+                (0..1).  </samp:geological_formation>
+        <samp:geological_province>Name of the highest-level geological province to which the
+                formation is linked (0..1).
+                
+        </samp:geological_province>
+        <samp:age>
+            <samp:age_label>text representation of age interpretation</samp:age_label>
+            <samp:age_description>optional explanation of age interpretation and caveats</samp:age_description>
+            <samp:numeric_younger_bound>50</samp:numeric_younger_bound>
+            <samp:numeric_older_bound/>
+            <samp:numeric_reference_system>e.g. MYBP, or better https://vocabs.gsq.digital/v/vocab/def:trs/trs:BeforePresent</samp:numeric_reference_system>
+            <samp:era_name_younger>Eocene</samp:era_name_younger>
+            <samp:era_name_older/>
+            <samp:era_reference_system>e.g. https://github.com/i-c-stratigraphy/chart-data/blob/main/isc2020.ttl.</samp:era_reference_system>
+            <samp:event>
+                identify the event that is assigned and age (deposition, diagensis, metamorphism, crystallization, cooling...; have a look at http://resource.geosciml.org/classifier/cgi/eventprocess)
+            </samp:event>
+        </samp:age>
+    </samp:Natural_Sample_Context>
+    <samp:Synthetic_Sample_Context>
+        <samp:Synthesis_Protocol>
+            <samp:name>name8</samp:name>
+            <samp:description>description0</samp:description>
+            <samp:Synthesis_Facility>
+                <samp:Organization>
+                    <pds:contributor_type>contributor_type0</pds:contributor_type>
+                    <pds:organization_name>organization_name0</pds:organization_name>
+                    <pds:organization_rorid>organization_rorid0</pds:organization_rorid>
+                    <pds:sequence_number>50</pds:sequence_number>
+                    <pds:Parent_Organization/>
+                    <pds:Parent_Organization/>
+                </samp:Organization>
+                <samp:Organization>
+                    <pds:contributor_type>contributor_type1</pds:contributor_type>
+                    <pds:organization_name>organization_name1</pds:organization_name>
+                    <pds:organization_rorid>organization_rorid1</pds:organization_rorid>
+                    <pds:sequence_number>50</pds:sequence_number>
+                    <pds:Parent_Organization/>
+                    <pds:Parent_Organization/>
+                </samp:Organization>
+            </samp:Synthesis_Facility>
+        </samp:Synthesis_Protocol>
+        <samp:Synthesis_Protocol>
+            <samp:name>name9</samp:name>
+            <samp:description>description1</samp:description>
+            <samp:Synthesis_Facility>
+                <samp:Organization>
+                    <pds:contributor_type>contributor_type2</pds:contributor_type>
+                    <pds:organization_name>organization_name2</pds:organization_name>
+                    <pds:organization_rorid>organization_rorid2</pds:organization_rorid>
+                    <pds:sequence_number>50</pds:sequence_number>
+                    <pds:Parent_Organization/>
+                    <pds:Parent_Organization/>
+                </samp:Organization>
+                <samp:Organization>
+                    <pds:contributor_type>contributor_type3</pds:contributor_type>
+                    <pds:organization_name>organization_name3</pds:organization_name>
+                    <pds:organization_rorid>organization_rorid3</pds:organization_rorid>
+                    <pds:sequence_number>50</pds:sequence_number>
+                    <pds:Parent_Organization/>
+                    <pds:Parent_Organization/>
+                </samp:Organization>
+            </samp:Synthesis_Facility>
+        </samp:Synthesis_Protocol>
+    </samp:Synthetic_Sample_Context>
+    <samp:Curation>
+        <samp:access_conditions> (0..*)Is sample avaialble for viewing, subsampling? Cultural, legal, or other policy issues that bear on access to view, borrow, or subsample a sample or visit a sampling site.</samp:access_conditions>
+        <samp:storage_conditions>Temperature, humidity, atmosphere (N₂ vs. He glove box, vacuum)</samp:storage_conditions>
+        <samp:contamination_note> 0..* contamination events, remediation steps, blank measurements, pristine classification</samp:contamination_note>
+        <samp:curation_location>Information about where and how the sample is currently stored.</samp:curation_location>
+        <samp:curation_history>
+            <samp:Curation_Event>
+                <samp:description>Free text description of the curation event, e.g. subsampling, loan, loan return, disposal
+                </samp:description>
+                <samp:label>A human intelligible string used to identify the curation event
+                </samp:label>
+                <samp:curation_event_date/>
+                <samp:curation_event_doc> linkage to the request that produced each sub-sample, or other documentation related to sample usage
+                </samp:curation_event_doc>
+            </samp:Curation_Event>
+        </samp:curation_history>
+        <samp:curation_responsibility>pds person or organization repsonsible for curation-- should be a contact point for info about sample</samp:curation_responsibility>
+        <samp:remaining_mass/>
+    </samp:Curation>
+    <samp:Related_Resource>
+        <samp:Resource_Link>
+            <samp:relation_type>Mineral_Composition</samp:relation_type>
+            <samp:link_label>Modal mineral composition dataset</samp:link_label>
+            <samp:link_url>https://example.org/datasets/mineral-composition</samp:link_url>
+            <samp:media_type>text/csv</samp:media_type>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Elemental_Composition</samp:relation_type>
+            <samp:link_label>Bulk elemental composition dataset</samp:link_label>
+            <samp:link_url>https://example.org/datasets/elemental-composition</samp:link_url>
+            <samp:media_type>text/csv</samp:media_type>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Isotopic_Composition</samp:relation_type>
+            <samp:link_label>Isotopic composition dataset</samp:link_label>
+            <samp:link_url>https://example.org/datasets/isotopic-composition</samp:link_url>
+            <samp:media_type>text/csv</samp:media_type>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Organic_Composition</samp:relation_type>
+            <samp:link_label>Organic composition dataset</samp:link_label>
+            <samp:link_url>https://example.org/datasets/organic-composition</samp:link_url>
+            <samp:media_type>text/csv</samp:media_type>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Analogue_Sample_Of</samp:relation_type>
+            <samp:Inline_Resource>
+                <samp:Analogue_Object>
+                    <samp:geological_formation> geological_formation1</samp:geological_formation>
+                    <samp:name>name10</samp:name>
+                    <samp:planetary_body>planetary_body1</samp:planetary_body>
+                    <samp:analogue_feature>Enumerated: Biosignatures, Formation process, Geochemical
+                composition, Mechanical properties/engineering constraints, Mineral composition, Organic
+                content, Texture.</samp:analogue_feature>
+                    <samp:analogue_feature>analogue_feature1</samp:analogue_feature>
+                    <samp:mission_name>mission_name0</samp:mission_name>
+                    <samp:mission_campaign>mission_campaign0</samp:mission_campaign>
+                </samp:Analogue_Object>
+            </samp:Inline_Resource>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Analogue_Sample_Of</samp:relation_type>
+            <samp:Inline_Resource>
+                <samp:Analogue_Object>
+                    <samp:geological_formation>geological_formation2</samp:geological_formation>
+                    <samp:name>name11</samp:name>
+                    <samp:planetary_body>planetary_body2</samp:planetary_body>
+                    <samp:analogue_feature>analogue_feature2</samp:analogue_feature>
+                    <samp:analogue_feature>analogue_feature3</samp:analogue_feature>
+                    <samp:mission_name>mission_name1</samp:mission_name>
+                    <samp:mission_campaign>mission_campaign1</samp:mission_campaign>
+                </samp:Analogue_Object>
+            </samp:Inline_Resource>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Parent_Sample</samp:relation_type>
+            <samp:link_label>Parent sample</samp:link_label>
+            <samp:link_url>https://example.org/samples/parent-sample</samp:link_url>
+        </samp:Resource_Link>
+    </samp:Related_Resource>
+</samp:Sample>

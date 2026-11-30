@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://pds.nasa.gov/pds4/pds/v1" xmlns:pds="http://pds.nasa.gov/pds4/pds/v1" xmlns:samp="http://pds.nasa.gov/pds4/samp/v1.1">
+  <xs:import namespace="http://pds.nasa.gov/pds4/samp/v1.1" schemaLocation="testSchema20261021.xsd"/>
+  <xs:element name="contributor_type" type="xs:NCName"/>
+  <xs:element name="organization_name" type="xs:NCName"/>
+  <xs:element name="organization_rorid" type="xs:NCName"/>
+  <xs:element name="sequence_number" type="xs:integer"/>
+  <xs:element name="Parent_Organization">
+    <xs:complexType/>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<samp:Sample xmlns:pds="http://pds.nasa.gov/pds4/pds/v1"
+    xmlns:samp="http://pds.nasa.gov/pds4/samp/v1.1">
+    <!--xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://pds.nasa.gov/pds4/samp/v1.1 file:/C:/GithubC/Astromat/ldd-sample/Sample%20LDD/LDD/PDS4_SAMP_1M00_1000-REV.xsd">-->
+
+    <samp:Identifier>
+        <samp:identifier>identifier0</samp:identifier>
+        <samp:identifier_source>identifier_source0</samp:identifier_source>
+    </samp:Identifier>
+    <samp:Alternate_Identifiers>
+        <samp:Identifier>
+            <samp:identifier>identifier1</samp:identifier>
+            <samp:identifier_source>identifier_source1</samp:identifier_source>
+        </samp:Identifier>
+    </samp:Alternate_Identifiers>
+
+    <samp:material_provenance> Terrestrial, Meteorite, Laboratory, Extraterrestrial Sample
+        <!--Enumerated: Collected Sample, Laboratory, Meteorite, Returned Sample-->
+    </samp:material_provenance>
+    <!--    <samp:material_formation_pathway>
+        <!-\-redundant with provenance; Laboratory = synthetic, others = Natural-\->
+        Enumerated: Natural, Synthetic 
+    </samp:material_formation_pathway>-->
+    <samp:object_type> Enumerated: Core, Core Piece, Inclusion, Rock, Rock Powder
+        <!--is this intended to be lab-produced sample preparation, or natural fine-grained aggregate e.g. regolith?-->,
+        TEM section, Thin Section, Single Particle <!--how to distinguish from inclusion or rock-->,
+        Aggregate <!--added to account for regolith, assumigh 'rock powder' is anthropogenic-->. </samp:object_type>
+    <samp:general_material_type> Anthropogenic material -Anthropogenic metal material -Other
+        anthropogenic material Any ice -Frozen water Biogenic non-organic material Dispersed media
+        Fluid material -Gaseous material -Liquid water -Non-aqueous liquid material Natural Solid
+        Material -Mineral -Particulate -Rock -Sediment -Planetary regolith Organic material
+        <!--Enumerated: Fluid, Solid, Gas [Atmospheric], Liquid, Regolith, Rock-->
+    </samp:general_material_type>
+    <samp:material_classification>0..* <!--merge with samp:solid_sample_type--> Enumerated: 
+        Glass <!--volcanic? Impact melt rock?-->,
+        Igneous <!--Rock-->, 
+        - Andesite, 
+        - Basalt, 
+        - Basaltic Andesite, 
+        - Phonolite, 
+        - Ryolite, 
+        - Trachyte, 
+        - Trachyandesite, 
+        - Pyroclastic <!--material not necessarily rock-->, 
+        - Anorthosite, 
+        - Diorite, 
+        - Gabbro, 
+        - Granite, 
+        - Hornblendite, 
+        - Monzonite, 
+        - Norite, 
+        - Peridotite,
+        - Pyroxenite, 
+        - Troctolite.
+        Metamorphic <!--Rock-->, <!--Mineral, Organic general types-->,
+        - Amphibolite, 
+        - Gneiss, 
+        - Eclogite, 
+        - Granulite, 
+        - Greenschist, 
+        - Migmatite, 
+        - Mylonite,
+        - Phyllite, 
+        - Schist, 
+        - Serpentinite, 
+        Clastic <!--rock or sediment?-->, 
+        Sedimentary rock <!--Compacted  consolidated?-->,
+        - Conglomerate,
+        - Limestone, 
+        - Mudstone, 
+        - Sandstone, 
+        - Siltstone,
+        Sediment<!--ary Uncompacted.  I assume compacted and uncompacted are meant to distinguish sediment from sedimentary rock; why not use those terms?-->
+        - Chemical Sediment, 
+        - Mud, 
+        - Organogenic Sediment, 
+        - Sand, 
+        Unknown,<!--. Enumerated:--> 
+        Impactite, 
+        Laterite, 
+        Breccia <!--impact? volcanic? sedimentary? fault?-->,
+        Iron Meteorite, 
+        Carbonaceous Chondrite, 
+        Non-Carbonaceous Chondrite, 
+        Ordinary Chondrite, 
+        <!--Achrondrite?-->
+        <!--have a look at https://vocabs.ardc.edu.au/viewById/56 or https://isamples.org/metadata_profile_earth_science/earthenv_material_extension_rock_sediment.html-->
+    </samp:material_classification>
+    <samp:Texture>
+        <samp:crystallinity>Enumerated: 
+            Amorphous, 
+            Aphanitic <!--has to do with grain size-->, 
+            Crystalline, 
+            Fibroblastic,
+            Granoblastic, 
+            Holocrystalline, 
+            Hyaloclastic, 
+            Hypocrystalline, 
+            Hypohyaline,
+            Lepidoblastic, 
+            Lithoclastic, <!--sedimentary petrology term-->
+            Monomict <!--not crystallinity- has to do with the rock type or mineral composition of the constitutent particles-->, 
+            Polymict.<!--not crystallinity- has to do with the rock type or mineral composition of the constitutent particles-->
+        </samp:crystallinity>
+        <samp:crystal_size_relations> Enumerated: Cemented, Equigranular, Heterogranular,
+            Matrix-filled, Ophitic, Phyric, Poikilitic, Porphyric,
+            Porphyroblastic.</samp:crystal_size_relations>
+            <samp:grain_sorting>Enumerated: Equigranular, Inequigranular, Lithic fragments,
+                Moderately-sorted, Monomineral, Polymineral, Poorly-sorted, Very Poorly-sorted, Very
+                well-sorted, Well-sorted.</samp:grain_sorting>
+        <samp:spatial_orientation>Enumerated: Foliated, Imbrycation, Laminated, Linear, Massive,
+            Miarolitic, Planar, Schist.</samp:spatial_orientation>
+        <samp:deformation> Enumerated: Brecciated, Cataclastic.</samp:deformation>
+        <samp:Granularity>
+            <samp:grain_size>Enumerated: Coarse-clastic, Coarse-grained, Fine-clastic, Fine-grained,
+                Glassy, Medium-clastic, Medium-grained, Very coarse-grained.</samp:grain_size>
+            <samp:grain_shape>Enumerated: Angular, Rounded, Sub-angular,
+                Sub-rounded.</samp:grain_shape>
+        </samp:Granularity>
+    </samp:Texture>
+
+    <samp:material_weight unit="g">50</samp:material_weight>
+    <samp:Bulk_Composition>
+        <samp:Mineral_Composition>
+            <samp:Mineral>
+                <samp:name>name0</samp:name>
+                <samp:symbol>symbol0</samp:symbol>
+                <samp:mineral_type>mineral_type0</samp:mineral_type>
+                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                <samp:abundance_classification>abundance_classification0</samp:abundance_classification>
+            </samp:Mineral>
+            <samp:Mineral>
+                <samp:name>Mineral name</samp:name>
+                <samp:symbol>IMA-CNMNC symbol</samp:symbol>
+                <samp:mineral_type>61-term enumeration, e.g. Olivine group, Pyroxene group, Clay
+                    Mineral group, Sulfate</samp:mineral_type>
+                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                <samp:abundance_classification>abundance_classification1</samp:abundance_classification>
+            </samp:Mineral>
+        </samp:Mineral_Composition>
+        <samp:Elemental_Composition>
+            <samp:Element>
+                <samp:name>name2</samp:name>
+                <samp:symbol>symbol2</samp:symbol>
+                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                <samp:abundance_classification>abundance_classification2</samp:abundance_classification>
+            </samp:Element>
+            <samp:Element>
+                <samp:name>Element name (pds:name, 0..1); schematron requires name and symbol
+                    together.</samp:name>
+                <samp:symbol>Element symbol (0..1);</samp:symbol>
+                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                <samp:abundance_classification>abundance_classification3</samp:abundance_classification>
+            </samp:Element>
+        </samp:Elemental_Composition>
+        <samp:Isotopic_Composition>
+            <samp:Isotope>
+                <samp:name>Isotope name (pds:name, 0..1)</samp:name>
+                <samp:symbol>Symbol of the isotope (0..1)</samp:symbol>
+                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                <samp:abundance_classification>abundance_classification4</samp:abundance_classification>
+            </samp:Isotope>
+            <samp:Isotope>
+                <samp:name>name5</samp:name>
+                <samp:symbol>symbol5</samp:symbol>
+                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                <samp:abundance_classification>abundance_classification5</samp:abundance_classification>
+            </samp:Isotope>
+        </samp:Isotopic_Composition>
+        <samp:Organic_Composition>
+            <samp:Organic_Molecule>
+                <samp:name>Organic molecule name (pds:name, 0..1).</samp:name>
+                <samp:symbol>Symbol of the molecule (0..1).</samp:symbol>
+                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                <samp:abundance_classification>abundance_classification6</samp:abundance_classification>
+            </samp:Organic_Molecule>
+            <samp:Organic_Molecule>
+                <samp:name>name7</samp:name>
+                <samp:symbol>symbol7</samp:symbol>
+                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                <samp:abundance_classification>abundance_classification7</samp:abundance_classification>
+            </samp:Organic_Molecule>
+        </samp:Organic_Composition>
+    </samp:Bulk_Composition>
+
+    <samp:Natural_Sample_Context>
+        <samp:sampling_date>1971-12-31T23:59:60Z</samp:sampling_date>
+        <samp:sampling_method>Enumerated: Float rock, From outcrop, From tallus, Manual
+            Hammer</samp:sampling_method>
+        <samp:Site_Location>
+            <samp:planetary_body>Planetary body where the sample was collected; the only required
+                Site_Location attribute (coordinates are optional, e.g. for meteorites of unknown
+                origin)</samp:planetary_body>
+            <samp:longitude unit="arcmin">90</samp:longitude>
+            <samp:latitude unit="arcmin">0</samp:latitude>
+            <samp:coordinate_reference_system>CRS used for the site coordinates; free text
+                (0..1).</samp:coordinate_reference_system>
+            <samp:positive_longitude_direction>Enumerated: East,
+                West</samp:positive_longitude_direction>
+            <samp:elevation unit="M">-107</samp:elevation>
+            <!--Elevation of the sampling site (0..1); real with required unit attribute (pds:Units_of_Length)-->
+            <samp:depth unit="AU">50</samp:depth>
+            <!--Depth at which the sample was collected (positive downward), 0..1; unit required.-->
+        </samp:Site_Location>
+        <samp:Geological_Context>
+            <samp:sampling_site_context>sampling_site_context0</samp:sampling_site_context>
+            <samp:geological_formation>Name of the geological formation of sampling
+                (0..1).</samp:geological_formation>
+            <samp:geological_province>Name of the highest-level geological province to which the
+                formation is linked (0..1).
+                <!--move 'Deep Planetary Interior', 'Primitive Solar System' here-->
+            </samp:geological_province>
+            <samp:age>50</samp:age>
+            <!--Crystallization age / sediment formation time / metamorphic age in Ma (real, >= 0), 0..1. [Put the numeric age in description; derive an ICS time-scale keyword if needed.] [might need actual geologic age extension, see https://github.com/isamplesorg/metadata_profile_earth_science/issues/7]-->
+        </samp:Geological_Context>
+    </samp:Natural_Sample_Context>
+    <samp:Synthetic_Sample_Context>
+        <samp:Synthesis_Protocol>
+            <samp:name>name8</samp:name>
+            <samp:description>description0</samp:description>
+            <samp:Synthesis_Facility>
+                <samp:Organization>
+                    <!--pds:Organization; facility or facilities that created the synthetic sample (1..*). -->
+                    <pds:contributor_type>contributor_type0</pds:contributor_type>
+                    <pds:organization_name>organization_name0</pds:organization_name>
+                    <pds:organization_rorid>organization_rorid0</pds:organization_rorid>
+                    <pds:sequence_number>50</pds:sequence_number>
+                    <pds:Parent_Organization> </pds:Parent_Organization>
+                    <pds:Parent_Organization> </pds:Parent_Organization>
+                </samp:Organization>
+                <samp:Organization>
+                    <pds:contributor_type>contributor_type1</pds:contributor_type>
+                    <pds:organization_name>organization_name1</pds:organization_name>
+                    <pds:organization_rorid>organization_rorid1</pds:organization_rorid>
+                    <pds:sequence_number>50</pds:sequence_number>
+                    <pds:Parent_Organization> </pds:Parent_Organization>
+                    <pds:Parent_Organization> </pds:Parent_Organization>
+                </samp:Organization>
+            </samp:Synthesis_Facility>
+        </samp:Synthesis_Protocol>
+        <samp:Synthesis_Protocol>
+            <samp:name>name9</samp:name>
+            <samp:description>description1</samp:description>
+            <samp:Synthesis_Facility>
+                <samp:Organization>
+                    <pds:contributor_type>contributor_type2</pds:contributor_type>
+                    <pds:organization_name>organization_name2</pds:organization_name>
+                    <pds:organization_rorid>organization_rorid2</pds:organization_rorid>
+                    <pds:sequence_number>50</pds:sequence_number>
+                    <pds:Parent_Organization> </pds:Parent_Organization>
+                    <pds:Parent_Organization> </pds:Parent_Organization>
+                </samp:Organization>
+                <samp:Organization>
+                    <pds:contributor_type>contributor_type3</pds:contributor_type>
+                    <pds:organization_name>organization_name3</pds:organization_name>
+                    <pds:organization_rorid>organization_rorid3</pds:organization_rorid>
+                    <pds:sequence_number>50</pds:sequence_number>
+                    <pds:Parent_Organization> </pds:Parent_Organization>
+                    <pds:Parent_Organization> </pds:Parent_Organization>
+                </samp:Organization>
+            </samp:Synthesis_Facility>
+        </samp:Synthesis_Protocol>
+    </samp:Synthetic_Sample_Context>
+    <samp:Analogue_Sample_Of>
+        <samp:geological_formation>geological_formation1</samp:geological_formation>
+        <samp:name>name10</samp:name>
+        <samp:planetary_body>planetary_body1</samp:planetary_body>
+        <samp:analogue_feature>Enumerated: Biosignatures, Formation process, Geochemical
+            composition, Mechanical properties/engineering constraints, Mineral composition, Organic
+            content, Texture.</samp:analogue_feature>
+        <samp:analogue_feature>analogue_feature1</samp:analogue_feature>
+        <samp:mission_name>mission_name0</samp:mission_name>
+        <!--Mission that investigated the place and retrieved data supporting the analogy, and the mission campaign (both 0..1). [The mission's investigation context product LID could be the related_resource target.]-->
+        <samp:mission_campaign>mission_campaign0</samp:mission_campaign>
+    </samp:Analogue_Sample_Of>
+    <samp:Analogue_Sample_Of>
+        <samp:geological_formation>geological_formation2</samp:geological_formation>
+        <samp:name>name11</samp:name>
+        <samp:planetary_body>planetary_body2</samp:planetary_body>
+        <samp:analogue_feature>analogue_feature2</samp:analogue_feature>
+        <samp:analogue_feature>analogue_feature3</samp:analogue_feature>
+        <samp:mission_name>mission_name1</samp:mission_name>
+        <samp:mission_campaign>mission_campaign1</samp:mission_campaign>
+    </samp:Analogue_Sample_Of>
+</samp:Sample>

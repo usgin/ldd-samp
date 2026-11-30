@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+  targetNamespace="http://pds.nasa.gov/pds4/samp/v1.1" xmlns:pds="http://pds.nasa.gov/pds4/pds/v1"
+  xmlns:samp="http://pds.nasa.gov/pds4/samp/v1.1" >
+  <xs:import namespace="http://pds.nasa.gov/pds4/pds/v1" 
+    schemaLocation="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1M00.xsd"/>
+  <xs:element name="Sample">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:name"/>
+        <xs:element ref="samp:description"/>
+        <xs:element ref="samp:Identifier"/>
+        <xs:element ref="samp:Alternate_Identifiers"/>
+        <xs:element ref="samp:material_provenance"/>
+        <xs:element ref="samp:object_type"/>
+        <xs:element ref="samp:general_material_type"/>
+        <xs:element ref="samp:material_classification"/>
+        <xs:element ref="samp:SampleDescription"/>
+        <xs:element ref="samp:Natural_Sample_Context"/>
+        <xs:element ref="samp:Synthetic_Sample_Context"/>
+        <xs:element ref="samp:Curation"/>
+        <xs:element name="Related_Resource" type="samp:Related_Resource"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Alternate_Identifiers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:Identifier"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="material_provenance" type="xs:string"/>
+  <xs:element name="object_type" type="xs:string"/>
+  <xs:element name="general_material_type" type="xs:string"/>
+  <xs:element name="material_classification">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:Classification"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Classification">
+    <xs:complexType mixed="true">
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element ref="samp:class_label"/>
+        <xs:element ref="samp:class_uri"/>
+        <xs:element ref="samp:classification_authority"/>
+        <xs:element ref="samp:classification_basis"/>
+        <xs:element ref="samp:classification_scheme"/>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="class_label" type="xs:string"/>
+  <xs:element name="class_uri" type="xs:string"/>
+  <xs:element name="classification_authority" type="xs:string"/>
+  <xs:element name="classification_basis" type="xs:string"/>
+  <xs:element name="classification_scheme" type="xs:string"/>
+  <xs:element name="SampleDescription">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:crystallinity"/>
+        <xs:element ref="samp:particleOrClastComposition"/>
+        <xs:element ref="samp:fabric"/>
+        <xs:element ref="samp:grain_size"/>
+        <xs:element ref="samp:grain_shape"/>
+        <xs:element ref="samp:grain_sorting"/>
+        <xs:element ref="samp:physical_properties"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="crystallinity" type="xs:string"/>
+  <xs:element name="particleOrClastComposition" type="xs:string"/>
+  <xs:element name="fabric" type="xs:string"/>
+  <xs:element name="grain_size" type="xs:string"/>
+  <xs:element name="grain_shape" type="xs:string"/>
+  <xs:element name="grain_sorting" type="xs:string"/>
+  <xs:element name="physical_properties">
+    <xs:complexType mixed="true">
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="samp:material_weight"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="material_weight">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:integer">
+          <xs:attribute name="unit" use="required" type="xs:NCName"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Natural_Sample_Context">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:Sampling_Event"/>
+        <xs:element ref="samp:sampling_site_context"/>
+        <xs:element ref="samp:planetary_body"/>
+        <xs:element ref="samp:geological_formation"/>
+        <xs:element ref="samp:geological_province"/>
+        <xs:element ref="samp:age"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Sampling_Event">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:sampling_date"/>
+        <xs:element ref="samp:sampling_method"/>
+        <xs:element ref="samp:collector"/>
+        <xs:element ref="samp:Site_Location"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="sampling_date" type="xs:dateTime"/>
+  <xs:element name="sampling_method" type="xs:string"/>
+  <xs:element name="collector" type="xs:string"/>
+  <xs:element name="Site_Location">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:longitude"/>
+        <xs:element ref="samp:latitude"/>
+        <xs:element ref="samp:coordinate_reference_system"/>
+        <xs:element ref="samp:positive_longitude_direction"/>
+        <xs:element ref="samp:elevation"/>
+        <xs:element ref="samp:depth"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="longitude">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:integer">
+          <xs:attribute name="unit" use="required" type="xs:NCName"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="latitude">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:integer">
+          <xs:attribute name="unit" use="required" type="xs:NCName"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="coordinate_reference_system" type="xs:string"/>
+  <xs:element name="positive_longitude_direction" type="xs:string"/>
+  <xs:element name="elevation">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:integer">
+          <xs:attribute name="unit" use="required" type="xs:NCName"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="depth">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:integer">
+          <xs:attribute name="unit" use="required" type="xs:NCName"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="sampling_site_context" type="xs:string"/>
+  <xs:element name="geological_province" type="xs:string"/>
+  <xs:element name="age">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:age_label"/>
+        <xs:element ref="samp:age_description"/>
+        <xs:element ref="samp:numeric_younger_bound"/>
+        <xs:element ref="samp:numeric_older_bound"/>
+        <xs:element ref="samp:numeric_reference_system"/>
+        <xs:element ref="samp:era_name_younger"/>
+        <xs:element ref="samp:era_name_older"/>
+        <xs:element ref="samp:era_reference_system"/>
+        <xs:element ref="samp:event"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="age_label" type="xs:string"/>
+  <xs:element name="age_description" type="xs:string"/>
+  <xs:element name="numeric_younger_bound" type="xs:integer"/>
+  <xs:element name="numeric_older_bound">
+    <xs:complexType/>
+  </xs:element>
+  <xs:element name="numeric_reference_system" type="xs:string"/>
+  <xs:element name="era_name_younger" type="xs:NCName"/>
+  <xs:element name="era_name_older">
+    <xs:complexType/>
+  </xs:element>
+  <xs:element name="era_reference_system" type="xs:string"/>
+  <xs:element name="event" type="xs:string"/>
+  <xs:element name="Synthetic_Sample_Context">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="samp:Synthesis_Protocol"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Synthesis_Protocol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:name"/>
+        <xs:element ref="samp:description"/>
+        <xs:element ref="samp:Synthesis_Facility"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Synthesis_Facility">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="samp:Organization"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Organization" type="pds:Organization"/>
+  <xs:element name="Curation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:access_conditions"/>
+        <xs:element ref="samp:storage_conditions"/>
+        <xs:element ref="samp:contamination_note"/>
+        <xs:element ref="samp:curation_location"/>
+        <xs:element ref="samp:curation_history"/>
+        <xs:element ref="samp:curation_responsibility"/>
+        <xs:element ref="samp:remaining_mass"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="access_conditions" type="xs:string"/>
+  <xs:element name="storage_conditions" type="xs:string"/>
+  <xs:element name="contamination_note" type="xs:string"/>
+  <xs:element name="curation_location" type="xs:string"/>
+  <xs:element name="curation_history">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:Curation_Event"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Curation_Event">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:description"/>
+        <xs:element ref="samp:label"/>
+        <xs:element ref="samp:curation_event_date"/>
+        <xs:element ref="samp:curation_event_doc"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="label" type="xs:string"/>
+  <xs:element name="curation_event_date">
+    <xs:complexType/>
+  </xs:element>
+  <xs:element name="curation_event_doc" type="xs:string"/>
+  <xs:element name="curation_responsibility" type="xs:string"/>
+  <xs:element name="remaining_mass">
+    <xs:complexType/>
+  </xs:element>
+
+
+
+  <xs:complexType name="Related_Resource">
+    <xs:sequence>
+      <xs:element name="Resource_Link" type="samp:Resource_Link" minOccurs="0" maxOccurs="unbounded"
+      />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Resource_Link">
+    <xs:sequence>
+      <xs:element name="relation_type" type="samp:relation_type" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="relation_vocabulary" type="samp:relation_vocabulary" minOccurs="0"
+        maxOccurs="1"/>
+      <xs:choice minOccurs="1" maxOccurs="1">
+        <xs:sequence>
+          <!-- link by reference -->
+          <xs:element name="link_label" type="samp:link_label" minOccurs="1" maxOccurs="1"/>
+          <xs:element name="link_url" type="samp:link_url" minOccurs="1" maxOccurs="1"/>
+          <xs:element name="media_type" type="samp:media_type" minOccurs="0" maxOccurs="1"/>
+          <xs:element name="link_language" type="samp:link_language" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+        <xs:element name="Inline_Resource" type="samp:Inline_Resource" minOccurs="1" maxOccurs="1"/>
+        <!-- inline object -->
+      </xs:choice>
+      <xs:element name="description" type="pds:description" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Inline_Resource">
+    <xs:sequence>
+      <xs:any namespace="##any" processContents="lax" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="relation_type">
+    <!-- RFC 8288 §2.1: registered token or absolute URI; samp terms enumerated first -->
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="Mineral_Composition"/>
+          <xs:enumeration value="Elemental_Composition"/>
+          <xs:enumeration value="Isotopic_Composition"/>
+          <xs:enumeration value="Organic_Composition"/>
+          <xs:enumeration value="Analogue_Sample_Of"/>
+          <xs:enumeration value="Parent_Sample"/>
+          <xs:enumeration value="Child_Sample"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:pattern value="[a-zA-Z][a-zA-Z0-9.\-]*"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction base="xs:anyURI">
+          <xs:pattern value="[a-zA-Z][a-zA-Z0-9+.\-]*:\S+"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="relation_vocabulary">
+    <xs:restriction base="xs:anyURI"/>
+  </xs:simpleType>
+  <xs:simpleType name="link_label">
+    <xs:restriction base="pds:UTF8_Short_String_Collapsed">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="link_url">
+    <xs:restriction base="xs:anyURI">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="media_type">
+    <xs:restriction base="xs:token">
+      <xs:pattern value="[a-zA-Z0-9!#$&amp;\-\^_.+]+/[a-zA-Z0-9!#$&amp;\-\^_.+]+(\s*;.*)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="link_language">
+    <xs:restriction base="xs:language"/>
+  </xs:simpleType>
+  <!-- Analogue_Object: content of an Inline_Resource in a Resource_Link
+       whose relation_type is 'Analogue_Sample_Of' (was element Analogue_Sample_Of) -->
+  <xs:element name="Analogue_Object">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:geological_formation"/>
+        <xs:element ref="samp:name"/>
+        <xs:element ref="samp:planetary_body"/>
+        <xs:element maxOccurs="unbounded" ref="samp:analogue_feature"/>
+        <xs:element ref="samp:mission_name"/>
+        <xs:element ref="samp:mission_campaign"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="analogue_feature" type="xs:string"/>
+  <xs:element name="mission_name" type="xs:NCName"/>
+  <xs:element name="mission_campaign" type="xs:NCName"/>
+  <xs:element name="name" type="xs:string"/>
+  <xs:element name="description" type="xs:string"/>
+  <xs:element name="Identifier">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="samp:code"/>
+        <xs:element ref="samp:identifier_scheme"/>
+        <xs:element ref="samp:identifier_url"/>
+        <xs:element ref="samp:description"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="code" type="xs:string"/>
+  <xs:element name="identifier_scheme" type="xs:string"/>
+  <xs:element name="identifier_url" type="xs:string"/>
+  <xs:element name="planetary_body" type="xs:string"/>
+  <xs:element name="geological_formation" type="xs:string"/>
+</xs:schema>

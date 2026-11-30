@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml-model href="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1M00.sch" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-model href="https://pds.nasa.gov/pds4/samp/v1/PDS4_SAMP_1M00_1000.sch"  schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<Product_Ancillary 
+    xmlns="http://pds.nasa.gov/pds4/pds/v1" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:samp="http://pds.nasa.gov/pds4/samp/v1"
+    xsi:schemaLocation="http://pds.nasa.gov/pds4/pds/v1  https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1M00.xsd
+    http://pds.nasa.gov/pds4/samp/v1 https://pds.nasa.gov/pds4/samp/v1/PDS4_SAMP_1M00_1000.xsd">
+    <Identification_Area>
+        <logical_identifier>urn:esa:psa:bundle:data_raw:test_product_sample</logical_identifier>
+        <version_id>1.0</version_id>
+        <title>Test product for using the Sample dictionary</title>
+        <information_model_version>1.22.0.0</information_model_version>
+        <product_class>Product_Ancillary</product_class>
+    </Identification_Area>
+    <Context_Area>
+        <Discipline_Area>
+            <samp:Sample>
+                
+                <!-- High-level identification -->
+                <samp:Sample_Identification>
+                    <samp:name>rum-01-001</samp:name>
+                    <samp:igsn_identifier>some_igsn_identifier</samp:igsn_identifier>
+                    <samp:material_formation_pathway>Natural</samp:material_formation_pathway>
+                    <samp:material_provenance>Collected Sample</samp:material_provenance>
+                    <samp:material_type>Rock</samp:material_type>
+                    <samp:material_weight unit="g">38.5</samp:material_weight>
+                </samp:Sample_Identification>
+                
+                <!-- High-level classification -->  
+                <samp:Sample_Classification>
+                    <samp:material_state>Solid</samp:material_state>
+                    <samp:material_constitution>Rock</samp:material_constitution>
+                    <samp:Solid_Sample>
+                        <samp:solid_sample_classification>Igneous</samp:solid_sample_classification>
+                        <samp:solid_sample_type>Peridotite</samp:solid_sample_type>
+                    </samp:Solid_Sample>
+                </samp:Sample_Classification>
+                
+                <!-- Main characteristics of the sample -->
+                <samp:Sample_Characteristics>
+                    
+                    <!-- Bulk composition of the sample --> 
+                    <samp:Bulk_Composition>
+                        <!-- Minerals observed -->
+                        <samp:Mineral_Composition>
+                            <samp:Mineral>
+                                <samp:name>Olivine</samp:name>
+                                <samp:symbol>Ol</samp:symbol>
+                                <samp:mineral_type>Olivine group</samp:mineral_type>
+                                <samp:abundance_weight_percent>75</samp:abundance_weight_percent>
+                                <samp:abundance_classification>Major</samp:abundance_classification>
+                            </samp:Mineral>
+                            <samp:Mineral>
+                                <samp:name>Plagioclase</samp:name>
+                                <samp:symbol>Pl</samp:symbol>
+                                <samp:mineral_type>Plagioclase Feldspar series</samp:mineral_type>
+                                <samp:abundance_volume_percent>10</samp:abundance_volume_percent>
+                            </samp:Mineral>
+                            <samp:Mineral>
+                                <samp:name>Augite</samp:name>
+                                <samp:symbol>Aug</samp:symbol>
+                                <samp:mineral_type>Pyroxene group</samp:mineral_type>
+                                <samp:abundance_volume_percent>19</samp:abundance_volume_percent>
+                            </samp:Mineral>
+                            <samp:Mineral>
+                                <samp:name>Spinel</samp:name>
+                                <samp:symbol>Spl</samp:symbol>
+                                <samp:mineral_type>Spinel</samp:mineral_type>
+                                <samp:abundance_classification>Trace</samp:abundance_classification>
+                            </samp:Mineral>
+                            <samp:Mineral>
+                                <samp:mineral_type>Sulfide</samp:mineral_type>
+                                <samp:abundance_classification>Trace</samp:abundance_classification>
+                            </samp:Mineral>
+                        </samp:Mineral_Composition>
+                        
+                        <!-- Elements measured --> 
+                        <samp:Elemental_Composition>
+                            <samp:Element>
+                                <samp:name>Silicon dioxide</samp:name>
+                                <samp:symbol>SiO2</samp:symbol>
+                                <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                            </samp:Element>
+                            <samp:Element>
+                                <samp:name>Aluminium oxide</samp:name>
+                                <samp:symbol>Al2O3</samp:symbol>
+                                <samp:abundance_weight_percent>15.5</samp:abundance_weight_percent>
+                            </samp:Element>
+                            <samp:Element>
+                                <samp:name>Ferric Oxide</samp:name>
+                                <samp:symbol>Fe2O3</samp:symbol>
+                                <samp:abundance_weight_percent>5.5</samp:abundance_weight_percent>
+                            </samp:Element>
+                            <samp:Element>
+                                <samp:name>Iron oxide</samp:name>
+                                <samp:symbol>FeO</samp:symbol>
+                                <samp:abundance_weight_percent>9</samp:abundance_weight_percent>
+                            </samp:Element>
+                            <samp:Element>
+                                <samp:name>Calcium oxide</samp:name>
+                                <samp:symbol>CaO</samp:symbol>
+                                <samp:abundance_weight_percent>20</samp:abundance_weight_percent>
+                            </samp:Element>
+                        </samp:Elemental_Composition>
+                        
+                        <!-- Isotopes measured -->
+                        <samp:Isotopic_Composition>
+                            <samp:Isotope>
+                                <samp:name>Carbon 13</samp:name>
+                                <samp:symbol>13C</samp:symbol>
+                                <samp:abundance_classification>Trace</samp:abundance_classification>
+                            </samp:Isotope>
+                        </samp:Isotopic_Composition>
+                    </samp:Bulk_Composition>
+                    
+                    <!-- Information regarding the texture of the sample --> 
+                    <samp:Texture>
+                        <samp:crystal_size_relations>Poikilitic</samp:crystal_size_relations>
+                        <samp:Granularity>
+                            <samp:grain_size>Medium-grained</samp:grain_size>
+                            <samp:grain_shape>Angular</samp:grain_shape>
+                        </samp:Granularity>
+                    </samp:Texture>
+                </samp:Sample_Characteristics>
+                
+                <!-- Context for the natural sample --> 
+                <samp:Natural_Sample_Context>
+                    <samp:sampling_date>2023-05-05Z</samp:sampling_date>
+                    <samp:sampling_method>From tallus</samp:sampling_method>
+                    <samp:Site_Location>
+                        <samp:planetary_body>Earth</samp:planetary_body>
+                        <samp:longitude unit="deg">56.981219</samp:longitude>
+                        <samp:latitude unit="deg">-6.377667</samp:latitude>
+                        <samp:coordinate_reference_system>WGS 84</samp:coordinate_reference_system>
+                        <samp:positive_longitude_direction>East</samp:positive_longitude_direction>
+                        <samp:depth unit="cm">0</samp:depth>
+                    </samp:Site_Location>
+                    <samp:Geological_Context>
+                        <samp:sampling_site_context>Igneous intrusion</samp:sampling_site_context>
+                        <samp:geological_formation>Rum olivine cumulate</samp:geological_formation>
+                    </samp:Geological_Context>
+                </samp:Natural_Sample_Context>
+                
+                <!-- Description of the analogy with other sample(s) --> 
+                <samp:Analogue_Sample_Of>
+                    <samp:geological_formation>Seitah</samp:geological_formation>
+                    <samp:name>Robine</samp:name>
+                    <samp:planetary_body>Mars</samp:planetary_body>
+                    <samp:analogue_feature>Mineral composition</samp:analogue_feature>
+                    <samp:analogue_feature>Mechanical properties/engineering constraints</samp:analogue_feature>
+                    <samp:mission_name>Mars 2020: Perseverance Rover</samp:mission_name>
+                    <samp:mission_campaign>Jezero Crater Floor</samp:mission_campaign>
+                </samp:Analogue_Sample_Of>
+            </samp:Sample>
+        </Discipline_Area>
+    </Context_Area>
+    <File_Area_Ancillary>
+        <File>
+            <file_name>test_product_sample.dat</file_name>
+        </File>
+        <Array>
+            <offset unit="byte">0</offset>
+            <axes>1</axes>
+            <axis_index_order>Last Index Fastest</axis_index_order>
+            <Element_Array>
+                <data_type>UnsignedByte</data_type>
+            </Element_Array>
+            <Axis_Array>
+                <axis_name>Axis</axis_name>
+                <elements>1</elements>
+                <sequence_number>1</sequence_number>
+            </Axis_Array>
+        </Array>
+    </File_Area_Ancillary>
+</Product_Ancillary>
