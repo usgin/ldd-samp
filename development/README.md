@@ -16,9 +16,8 @@ dictionary that CI builds lives in `src/`.
   crosswalk from iSamples Core 2.0 to other sample metadata schemes. Sheets:
   Crosswalk, MIDS, IGSN, DataCite4.3, OpenDS, DataCiteArcheology, PDS4Sample
   (SAMP 1.0.0.0), JSCAres, SESAR.
-* **[SMRwork/](SMRwork)**: working files, including the IngestLDD aligned to
-  IM 1.21.0.0 (**not the latest version**: it is the May 2026 IngestLDD; the
-  newer 2026-10-08 version, `SMRwork/Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml`,
-  is still on IM 1.22.0.0), ESA/PSA schema builds, draft samp v1.1 schemas and instances,
+* **[SMRwork/](SMRwork)**: working files, including the current SAMP IngestLDD
+  (`SMRwork/Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml`, 2026-10-08, which
+  validates against both target IM versions, 1.22.0.0 and 1.27.0.0), ESA/PSA schema builds, draft samp v1.1 schemas and instances,
   property compilations, and June 2026 Geo/ADS meeting materials. See
   [SMRwork/readme.txt](SMRwork/readme.txt) for a file-by-file list.

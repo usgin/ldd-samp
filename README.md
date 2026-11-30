@@ -87,7 +87,8 @@ internal files used to manage the automated build processes.
 
 Top-level files:
 * **[pds4_versions.txt](pds4_versions.txt)** - PDS4 Information Model
-  versions that CI builds the LDD against, one per line (currently 1.21.0.0).
+  versions that CI builds the LDD against, one per line (currently 1.22.0.0
+  and 1.27.0.0).
 * **[CLAUDE.md](CLAUDE.md)** - Guidance for Claude Code on this repository's
   structure and build pipeline.
 * **[LICENSE](LICENSE)** - Apache License 2.0.

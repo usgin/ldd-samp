@@ -12,10 +12,10 @@ A PDS4 Local/Discipline Data Dictionary (LDD) repository for the **Sample (`samp
 
 `development/` is not read by CI. Each folder's readme lists every file in it (`development/README.md`, `development/SMRwork/readme.txt`). The key files:
 
-- `development/SMRwork/PDS4_SAMP_IngestLDD.xml`: the **May 2026** SAMP IngestLDD with its header retargeted to IM 1.21.0.0 (`PDS4_PDS_1L00`), so that it matches `pds4_versions.txt`. It validates against `PDS4_PDS_1L00.xsd` and is named so it can be moved into `src/` as is.
-- `development/SMRwork/Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml`: the **newer** ESA/PSA IngestLDD (2026-10-08, IM 1.22.0.0). It adds sample identifier and synthesis classes and a `mineral_name` enumeration with about 6,000 values. It has not been retargeted to 1.21. The generated `.xsd`, `.sch` and `.xml` files beside it come from this version. `-REV.xsd` is the same schema with the namespace changed to `samp/v1.1`.
+- `development/SMRwork/Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml`: the **current** ESA/PSA IngestLDD (2026-10-08). Its header references IM 1.22.0.0 (`1M00`). It validates against both target IM versions (1.22.0.0 and 1.27.0.0) unchanged, and it is the file to put in `src/` (renamed to end in `IngestLDD`). It adds sample identifier and synthesis classes and a `mineral_name` enumeration with about 6,000 values to the May 2026 version. The generated `.xsd`, `.sch` and `.xml` files beside it come from this version. `-REV.xsd` is the same schema with the namespace changed to `samp/v1.1`.
 - `development/SMRwork/Sample LDD/drafts/` and `annotated*.xml`: S. Richard's proposed `samp/v1.1` restructuring (identifier model, SESAR-style classification, curation, sampling event, Related_Resources). The rationale is in `SMR-LDDreviewNotes.txt` and `development/SMR-LDDreviewNotes.docx`. To validate the draft instances, use `Sample LDD/drafts/testSchema20261021.xsd` as the schema. It imports the official `PDS4_PDS_1M00.xsd` from `https://pds.nasa.gov/pds4/pds/v1/`, so `lxml` and other tools that can't fetch `https` need that URL mapped to a local copy. `development/SMRwork/validate_draft.py` does this mapping (see its docstring). It checks only the XSD, not the Schematron rules.
-- Before an IngestLDD goes into `src/`, check that its `PDS4_PDS_<code>` header references match an IM version in `pds4_versions.txt`. Change only those references, and keep the line endings byte-for-byte (on Windows, Python text-mode writes change them).
+- The `PDS4_PDS_<code>` references in an IngestLDD's header (`xml-model`, `schemaLocation`) only choose which schema the IngestLDD file itself is validated against. They do **not** set the build target: CI builds once for each IM version in `pds4_versions.txt`, whatever the header says. Before adding an IM version to `pds4_versions.txt`, validate the IngestLDD against that version's `PDS4_PDS_<code>.xsd` and check that the data types and units it uses aren't removed or deprecated there.
+- When editing XML files here with a script, keep the line endings byte-for-byte. On Windows, Python text-mode writes change them.
 
 ## Remotes and branches
 
@@ -38,7 +38,9 @@ A PDS4 Local/Discipline Data Dictionary (LDD) repository for the **Sample (`samp
 - **`build-docs.yml`** runs on a push to `main` that touches `docs/**` or `src/**`, and deploys the Sphinx site.
 - To target a different PDS4 Information Model version, edit `pds4_versions.txt`.
 
-PDS4 IM version codes in filenames: 1.20.0.0 → `1K00`, 1.21.0.0 → `1L00`, 1.22.0.0 → `1M00` (the third character is a letter, A=10).
+`pds4_versions.txt` currently lists **1.22.0.0** (the version ESA/PSA built and tested SAMP with) and **1.27.0.0** (the current PDS release; upstream `release/1.27.0.0`). 1.21.0.0 was a template default, not a deliberate target.
+
+PDS4 IM version codes in filenames: 1.20.0.0 → `1K00`, 1.21.0.0 → `1L00`, 1.22.0.0 → `1M00`, 1.26.0.0 → `1Q00`, 1.27.0.0 → `1R00` (the third character is a letter, A=10).
 
 ## Local commands
 

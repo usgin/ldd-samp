@@ -1,26 +1,15 @@
 This folder contains some text xml instances and templates, compilations of properties for sample description and other work files for developing a pds Samples LDD
 
-*** NOTE: PDS4_SAMP_IngestLDD.xml (aligned to PDS4 IM 1.21.0.0) is NOT the latest
-*** version of the SAMP IngestLDD. It is the May 2026 version (last modified
-*** 2026-05-06). The latest is Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml
-*** (2026-10-08, IM 1.22.0.0), which has not yet been aligned to 1.21.0.0.
+*** NOTE: the current SAMP IngestLDD is Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml
+*** (2026-10-08). The repo builds for PDS4 IM 1.22.0.0 and 1.27.0.0 (see
+*** pds4_versions.txt), and this IngestLDD validates against both unchanged.
+*** To build it, copy it into src/ with a file name ending in "IngestLDD".
 
 FILES IN THIS FOLDER
 ====================
 
-LDD source and working schemas
-------------------------------
-PDS4_SAMP_IngestLDD.xml
-    The SAMP IngestLDD (v1.0.0.0, last modified 2026-05-06, by T. Cornet, ESA/PSA),
-    retargeted to PDS4 IM 1.21.0.0: only the two header references were changed
-    from PDS4_PDS_1M00 to PDS4_PDS_1L00, to match pds4_versions.txt. Validates
-    against PDS4_PDS_1L00.xsd. Named to end in "IngestLDD" so it can be moved into
-    src/ for the CI build.
-    NOT THE LATEST VERSION: it is based on the May 2026 IngestLDD. The newer
-    2026-10-08 IngestLDD (Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml) adds
-    sample identifier and synthesis classes and the mineral_name enumeration,
-    and still needs the same 1.21.0.0 alignment.
-
+Tools
+-----
 validate_draft.py
     Python (lxml) script that XSD-validates draft samp v1.1 instances against
     Sample LDD/drafts/testSchema20261021.xsd. The schema imports the official
@@ -123,8 +112,10 @@ SpecLib_SAMP_Coordination.pptx
 Sample LDD/LDD/  (schemas and source from ESA/PSA, October 2026 build)
 ------------------------------------------------------------------------
 Ingest_LDD_SAMPLE_1M00_1000.xml
-    Newer SAMP IngestLDD (v1.0.0.0, last modified 2026-10-08, by T. Cornet,
-    A. Knight, R. Deng), IM 1.22.0.0. Compared with the May version it adds
+    Current SAMP IngestLDD (v1.0.0.0, last modified 2026-10-08, by T. Cornet,
+    A. Knight, R. Deng); its header references IM 1.22.0.0 (1M00). Validates
+    against both target IM versions, 1.22.0.0 (1M00) and 1.27.0.0 (1R00), with
+    no changes. Compared with the May 2026 version it adds
     sample identifier classes (Sample_Identifier, Sample_Identifiers) and synthesis
     classes (Synthesis_Facility, Synthesis_Protocol), and a mineral_name
     enumeration with about 6,000 values (hence the 33,000-line file).
