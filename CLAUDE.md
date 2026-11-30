@@ -6,7 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A PDS4 Local/Discipline Data Dictionary (LDD) repository for the **Sample (`samp:`) dictionary**, created from the PDS [`ldd-template`](https://github.com/pds-data-dictionaries/ldd-template). There is no application code. The source of truth is one *IngestLDD* XML file; schemas and other artifacts are generated from it by NASA's LDDTool.
 
-**Current state:** the repo still holds template placeholders. `src/PDS4_EXAMPLE_IngestLDD.xml` (namespace `example`), `README.md`, `docs/source/conf.py` (`project = 'Example Namespace'`), and `test/test1_*.xml` are all unedited template content. The `samp` dictionary has not been committed yet on `main` or `release/1.27.0.0`. A working draft of the generated samp schema (`PDS4_SAMP_1M00_1000.xsd`, built against IM 1.22.0.0) is kept outside this repo in the maintainer's Google Drive, under `Astromat/AstroMaterials-PDS/Sample Science LDD/`.
+**Current state:** the build inputs are still template placeholders. `src/PDS4_EXAMPLE_IngestLDD.xml` (namespace `example`), `docs/source/conf.py` (`project = 'Example Namespace'`), and `test/test1_*.xml` are unedited template content, and the root `README.md` still has unfilled `{placeholder}` text. The SAMP dictionary drafts are in `development/` (see below) and have not been moved into `src/` yet.
+
+## SAMP working material (`development/`)
+
+`development/` is not read by CI. Each folder's readme lists every file in it (`development/README.md`, `development/SMRwork/readme.txt`). The key files:
+
+- `development/SMRwork/PDS4_SAMP_IngestLDD.xml`: the **May 2026** SAMP IngestLDD with its header retargeted to IM 1.21.0.0 (`PDS4_PDS_1L00`), so that it matches `pds4_versions.txt`. It validates against `PDS4_PDS_1L00.xsd` and is named so it can be moved into `src/` as is.
+- `development/SMRwork/Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml`: the **newer** ESA/PSA IngestLDD (2026-10-08, IM 1.22.0.0). It adds sample identifier and synthesis classes and a `mineral_name` enumeration with about 6,000 values. It has not been retargeted to 1.21. The generated `.xsd`, `.sch` and `.xml` files beside it come from this version. `-REV.xsd` is the same schema with the namespace changed to `samp/v1.1`.
+- `development/SMRwork/Sample LDD/drafts/` and `annotated*.xml`: S. Richard's proposed `samp/v1.1` restructuring (identifier model, SESAR-style classification, curation, sampling event, Related_Resources). The rationale is in `SMR-LDDreviewNotes.txt` and `development/SMR-LDDreviewNotes.docx`. To validate the draft instances, use `Sample LDD/drafts/testSchema20261021.xsd` as the schema. It imports the official `PDS4_PDS_1M00.xsd` from `https://pds.nasa.gov/pds4/pds/v1/`, so `lxml` and other tools that can't fetch `https` need that URL mapped to a local copy. `development/SMRwork/validate_draft.py` does this mapping (see its docstring). It checks only the XSD, not the Schematron rules.
+- Before an IngestLDD goes into `src/`, check that its `PDS4_PDS_<code>` header references match an IM version in `pds4_versions.txt`. Change only those references, and keep the line endings byte-for-byte (on Windows, Python text-mode writes change them).
 
 ## Remotes and branches
 
