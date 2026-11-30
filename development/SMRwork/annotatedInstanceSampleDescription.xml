@@ -28,7 +28,7 @@
         Enumerated: Natural, Synthetic 
     </samp:material_formation_pathway>-->
     <samp:object_type><!-- Enumerated: see https://isamples.org/metadata_profile_earth_science/earthenv_materialsampleobject_type.html
-        NOTES:  the kind of object -- what's on the shelf or in the drawer storing the sample. -->
+        NOTES:  the kind of object - what's on the shelf or in the drawer storing the sample. -->
         Core, 
         Core Piece, 
         Inclusion, 
@@ -230,7 +230,7 @@
     
     <samp:Natural_Sample_Context>
         <samp:Sampling_Event>
-            <samp:sampling_date>1971-12-31T23:59:60Z</samp:sampling_date>
+            <samp:sampling_date>1971-12-31T23:59:00Z</samp:sampling_date>
             <samp:sampling_method> <!--see https://docs.geosamples.org/vocabularies/vocabularies/sampling-method-->
                 Enumerated: Float rock, From outcrop, From tallus, Manual Hammer
             </samp:sampling_method>
@@ -365,7 +365,7 @@
         <samp:remaining_mass></samp:remaining_mass>
     </samp:Curation>
  
-    <samp:Related_Resources> <!-- implement as a relation type and either a link to the related Dataset or resource described in another pds context object. Uses:
+    <samp:Related_Resource> <!-- implement as a relation type and either a link to the related Dataset or resource described in another pds context object. Uses:
         - link to a more complete metadata record in a sample registry like SESAR
         - link to datasets with e.g. composition data, physical properties, geochronology
         - parent or child samples
@@ -373,102 +373,134 @@
         - analog targets the sample is intended to be similar to-->
     <!-- specified by link to a related resource, or inline object from a different xml schema'-->
         <!-- this is not what the implementation would look like... TBD -->
-        <samp:Bulk_Composition>
-            <!-- suggest that detaiailed chemical, isotopic, modal mineral composition should be reference to external resoruce (dataset).  A composition category e.g. http://resource.geosciml.org/classifier/cgi/compositioncategory might suffice for basic discovery purposes.  -->
-            <samp:Mineral_Composition>
-                <samp:Mineral>
-                    <samp:name>name0</samp:name>
-                    <samp:symbol>symbol0</samp:symbol>
-                    <samp:mineral_type>mineral_type0</samp:mineral_type>
-                    <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
-                    <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
-                    <samp:abundance_classification>abundance_classification0</samp:abundance_classification>
-                </samp:Mineral>
-                <samp:Mineral>
-                    <samp:name>Mineral name</samp:name>
-                    <samp:symbol>IMA-CNMNC symbol</samp:symbol>
-                    <samp:mineral_type>61-term enumeration, e.g. Olivine group, Pyroxene group, Clay
-                        Mineral group, Sulfate</samp:mineral_type>
-                    <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
-                    <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
-                    <samp:abundance_classification>abundance_classification1</samp:abundance_classification>
-                </samp:Mineral>
-            </samp:Mineral_Composition>
-            <samp:Elemental_Composition>
-                <samp:Element>
-                    <samp:name>name2</samp:name>
-                    <samp:symbol>symbol2</samp:symbol>
-                    <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
-                    <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
-                    <samp:abundance_classification>abundance_classification2</samp:abundance_classification>
-                </samp:Element>
-                <samp:Element>
-                    <samp:name>Element name (pds:name, 0..1); schematron requires name and symbol
-                        together.</samp:name>
-                    <samp:symbol>Element symbol (0..1);</samp:symbol>
-                    <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
-                    <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
-                    <samp:abundance_classification>abundance_classification3</samp:abundance_classification>
-                </samp:Element>
-            </samp:Elemental_Composition>
-            <samp:Isotopic_Composition>
-                <samp:Isotope>
-                    <samp:name>Isotope name (pds:name, 0..1)</samp:name>
-                    <samp:symbol>Symbol of the isotope (0..1)</samp:symbol>
-                    <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
-                    <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
-                    <samp:abundance_classification>abundance_classification4</samp:abundance_classification>
-                </samp:Isotope>
-                <samp:Isotope>
-                    <samp:name>name5</samp:name>
-                    <samp:symbol>symbol5</samp:symbol>
-                    <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
-                    <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
-                    <samp:abundance_classification>abundance_classification5</samp:abundance_classification>
-                </samp:Isotope>
-            </samp:Isotopic_Composition>
-            <samp:Organic_Composition>
-                <samp:Organic_Molecule>
-                    <samp:name>Organic molecule name (pds:name, 0..1).</samp:name>
-                    <samp:symbol>Symbol of the molecule (0..1).</samp:symbol>
-                    <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
-                    <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
-                    <samp:abundance_classification>abundance_classification6</samp:abundance_classification>
-                </samp:Organic_Molecule>
-                <samp:Organic_Molecule>
-                    <samp:name>name7</samp:name>
-                    <samp:symbol>symbol7</samp:symbol>
-                    <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
-                    <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
-                    <samp:abundance_classification>abundance_classification7</samp:abundance_classification>
-                </samp:Organic_Molecule>
-            </samp:Organic_Composition>
-        </samp:Bulk_Composition>
+        <!-- suggest that detaiailed chemical, isotopic, modal mineral composition should be reference to external resoruce (dataset).  A composition category e.g. http://resource.geosciml.org/classifier/cgi/compositioncategory might suffice for basic discovery purposes.  -->
+        <samp:Resource_Link>
+            <samp:relation_type>Mineral_Composition</samp:relation_type>
+            <samp:Inline_Resource>
+                <samp:Mineral_Composition>
+                    <samp:Mineral>
+                        <samp:name>name0</samp:name>
+                        <samp:symbol>symbol0</samp:symbol>
+                        <samp:mineral_type>mineral_type0</samp:mineral_type>
+                        <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                        <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                        <samp:abundance_classification>abundance_classification0</samp:abundance_classification>
+                    </samp:Mineral>
+                    <samp:Mineral>
+                        <samp:name>Mineral name</samp:name>
+                        <samp:symbol>IMA-CNMNC symbol</samp:symbol>
+                        <samp:mineral_type>61-term enumeration, e.g. Olivine group, Pyroxene group, Clay
+                            Mineral group, Sulfate</samp:mineral_type>
+                        <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                        <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                        <samp:abundance_classification>abundance_classification1</samp:abundance_classification>
+                    </samp:Mineral>
+                </samp:Mineral_Composition>
+            </samp:Inline_Resource>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Elemental_Composition</samp:relation_type>
+            <samp:Inline_Resource>
+                <samp:Elemental_Composition>
+                    <samp:Element>
+                        <samp:name>name2</samp:name>
+                        <samp:symbol>symbol2</samp:symbol>
+                        <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                        <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                        <samp:abundance_classification>abundance_classification2</samp:abundance_classification>
+                    </samp:Element>
+                    <samp:Element>
+                        <samp:name>Element name (pds:name, 0..1); schematron requires name and symbol
+                            together.</samp:name>
+                        <samp:symbol>Element symbol (0..1);</samp:symbol>
+                        <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                        <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                        <samp:abundance_classification>abundance_classification3</samp:abundance_classification>
+                    </samp:Element>
+                </samp:Elemental_Composition>
+            </samp:Inline_Resource>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Isotopic_Composition</samp:relation_type>
+            <samp:Inline_Resource>
+                <samp:Isotopic_Composition>
+                    <samp:Isotope>
+                        <samp:name>Isotope name (pds:name, 0..1)</samp:name>
+                        <samp:symbol>Symbol of the isotope (0..1)</samp:symbol>
+                        <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                        <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                        <samp:abundance_classification>abundance_classification4</samp:abundance_classification>
+                    </samp:Isotope>
+                    <samp:Isotope>
+                        <samp:name>name5</samp:name>
+                        <samp:symbol>symbol5</samp:symbol>
+                        <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                        <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                        <samp:abundance_classification>abundance_classification5</samp:abundance_classification>
+                    </samp:Isotope>
+                </samp:Isotopic_Composition>
+            </samp:Inline_Resource>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Organic_Composition</samp:relation_type>
+            <samp:Inline_Resource>
+                <samp:Organic_Composition>
+                    <samp:Organic_Molecule>
+                        <samp:name>Organic molecule name (pds:name, 0..1).</samp:name>
+                        <samp:symbol>Symbol of the molecule (0..1).</samp:symbol>
+                        <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                        <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                        <samp:abundance_classification>abundance_classification6</samp:abundance_classification>
+                    </samp:Organic_Molecule>
+                    <samp:Organic_Molecule>
+                        <samp:name>name7</samp:name>
+                        <samp:symbol>symbol7</samp:symbol>
+                        <samp:abundance_weight_percent>50</samp:abundance_weight_percent>
+                        <samp:abundance_volume_percent>50</samp:abundance_volume_percent>
+                        <samp:abundance_classification>abundance_classification7</samp:abundance_classification>
+                    </samp:Organic_Molecule>
+                </samp:Organic_Composition>
+            </samp:Inline_Resource>
+        </samp:Resource_Link>
     <!-- consider analog targets as related resource with relation 'analogue_sample_of'.   -->
-        <samp:Analogue_Sample_Of>
-            <!-- need to define a class for this content  -->
-            <samp:geological_formation><!-- are there geologic formation on other planetary bodies? --> geological_formation1</samp:geological_formation>
-            <samp:name><!-- what does this name identify? -->name10</samp:name>
-            <samp:planetary_body>planetary_body1</samp:planetary_body>
-            <samp:analogue_feature>Enumerated: Biosignatures, Formation process, Geochemical
-                composition, Mechanical properties/engineering constraints, Mineral composition, Organic
-                content, Texture.</samp:analogue_feature>
-            <samp:analogue_feature>analogue_feature1</samp:analogue_feature>
-            <samp:mission_name>mission_name0</samp:mission_name>
-            <!--Mission that investigated the place and retrieved data supporting the analogy, and the mission campaign (both 0..1). [The mission's investigation context product LID could be the related_resource target.]-->
-            <samp:mission_campaign>mission_campaign0</samp:mission_campaign>
-        </samp:Analogue_Sample_Of>
-        <samp:Analogue_Sample_Of>
+        <samp:Resource_Link>
+            <samp:relation_type>Analogue_Sample_Of</samp:relation_type>
+            <samp:Inline_Resource>
+                <samp:Analogue_Object>
+                    <!-- need to define a class for this content  -->
+                    <samp:geological_formation><!-- are there geologic formation on other planetary bodies? --> geological_formation1</samp:geological_formation>
+                    <samp:name><!-- what does this name identify? -->name10</samp:name>
+                    <samp:planetary_body>planetary_body1</samp:planetary_body>
+                    <samp:analogue_feature>Enumerated: Biosignatures, Formation process, Geochemical
+                        composition, Mechanical properties/engineering constraints, Mineral composition, Organic
+                        content, Texture.</samp:analogue_feature>
+                    <samp:analogue_feature>analogue_feature1</samp:analogue_feature>
+                    <samp:mission_name>mission_name0</samp:mission_name>
+                    <!--Mission that investigated the place and retrieved data supporting the analogy, and the mission campaign (both 0..1). [The mission's investigation context product LID could be the related_resource target.]-->
+                    <samp:mission_campaign>mission_campaign0</samp:mission_campaign>
+                </samp:Analogue_Object>
+            </samp:Inline_Resource>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Analogue_Sample_Of</samp:relation_type>
+            <samp:Inline_Resource>
+                <samp:Analogue_Object>
             
-            <samp:geological_formation>geological_formation2</samp:geological_formation>
-            <samp:name>name11</samp:name>
-            <samp:planetary_body>planetary_body2</samp:planetary_body>
-            <samp:analogue_feature>analogue_feature2</samp:analogue_feature>
-            <samp:analogue_feature>analogue_feature3</samp:analogue_feature>
-            <samp:mission_name>mission_name1</samp:mission_name>
-            <samp:mission_campaign>mission_campaign1</samp:mission_campaign>
-        </samp:Analogue_Sample_Of>
-        <Parent_Sample></Parent_Sample> 
-    </samp:Related_Resources>
+                    <samp:geological_formation>geological_formation2</samp:geological_formation>
+                    <samp:name>name11</samp:name>
+                    <samp:planetary_body>planetary_body2</samp:planetary_body>
+                    <samp:analogue_feature>analogue_feature2</samp:analogue_feature>
+                    <samp:analogue_feature>analogue_feature3</samp:analogue_feature>
+                    <samp:mission_name>mission_name1</samp:mission_name>
+                    <samp:mission_campaign>mission_campaign1</samp:mission_campaign>
+                </samp:Analogue_Object>
+            </samp:Inline_Resource>
+        </samp:Resource_Link>
+        <samp:Resource_Link>
+            <samp:relation_type>Parent_Sample</samp:relation_type>
+            <samp:link_label>Parent sample label</samp:link_label>
+            <samp:link_url>https://example.org/samples/parent-sample</samp:link_url>
+        </samp:Resource_Link>
+    </samp:Related_Resource>
 
 </samp:Sample>
