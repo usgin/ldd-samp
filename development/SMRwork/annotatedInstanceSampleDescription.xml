@@ -27,8 +27,8 @@
         <!-\-redundant with provenance; Laboratory = synthetic, others = Natural-\->
         Enumerated: Natural, Synthetic 
     </samp:material_formation_pathway>-->
-    <samp:object_type> Enumerated: see https://isamples.org/metadata_profile_earth_science/earthenv_materialsampleobject_type.html
-        NOTES:  the kind of object -- what's on the shelf or in the drawer storing the sample.
+    <samp:object_type><!-- Enumerated: see https://isamples.org/metadata_profile_earth_science/earthenv_materialsampleobject_type.html
+        NOTES:  the kind of object -- what's on the shelf or in the drawer storing the sample. -->
         Core, 
         Core Piece, 
         Inclusion, 
@@ -65,7 +65,7 @@
     <samp:material_classification>
         <samp:Classification>0..* <!--merge with samp:solid_sample_type--> Enumerated: 
         <!--have a look at https://vocabs.ardc.edu.au/viewById/56 or https://isamples.org/metadata_profile_earth_science/earthenv_material_extension_rock_sediment.html, 
-        also meteorite classification, and probably a more nuance classifcation of planetary regolith (airless bodies, bodies with atmosphere, ice bodies...-->
+        also meteorite classification, and probably a more nuanced classifcation of planetary regolith (airless bodies, bodies with atmosphere, ice bodies...-->
             <samp:class_uri>uri for the classifier</samp:class_uri>
             <samp:classification_authority>
                 person responsible for classification
@@ -241,17 +241,18 @@
                 <samp:latitude unit="degree">0</samp:latitude>
                 <!-- consider whether need to describe samples collected along a transect- e.g. a marine dredge haul -->
                 <samp:coordinate_reference_system>CRS used for the site coordinates; free text
-                    <!-- Default to WGS 84 (World Geodetic System 1984) — EPSG:4326. on Earth, use EPSG CRS registry https://epsg.io/ -->
+                    <!-- Default to WGS 84 (World Geodetic System 1984) — EPSG:4326. on Earth, use EPSG CRS registry https://epsg.io/ 
+                        if elevation is reported, the dataum and positive direction should be defined here -->
                 </samp:coordinate_reference_system>
                 <samp:positive_longitude_direction>
                     Enumerated: East, West <!-- Not necessary, this should be specified by the CRS -->
                 </samp:positive_longitude_direction>
                <samp:elevation unit="M">-107</samp:elevation>
             <!--Elevation of the sampling site (0..1); real with required unit attribute (pds:Units_of_Length)
-               need to specify datum if its not defined as part of the CRS -->
+                datum shcould be defined as part of the CRS -->
                 <samp:depth unit="M">50</samp:depth>
             <!--Depth at which the sample was collected (positive downward), 0..1; unit required. 
-            need to specify datum if its not defined as part of the CRS-->
+             datum should be defined as part of the CRS-->
         </samp:Site_Location>
         </samp:Sampling_Event>
         <samp:sampling_site_context> <!--sampled feature type, look at http://resource.geosciml.org/classifier/cgi/eventenvironment--> Enumerated: 

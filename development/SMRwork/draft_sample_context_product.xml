@@ -1,0 +1,37 @@
+<?xml-model
+href="https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1Q00.sch" schematypens="http://purl.oclc.org/dsdl/schematron"
+?>
+<?xml-model
+href="https://pds.nasa.gov/pds4/samp/v1/PDS4_SAMP_1Q00_1000.sch" schematypens="http://purl.oclc.org/dsdl/schematron"
+?>
+<Product_Context xsi:schemaLocation="http://pds.nasa.gov/pds4/pds/v1 https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1Q00.xsd http://pds.nasa.gov/pds4/samp/v1 https://pds.nasa.gov/pds4/samp/v1/PDS4_SAMP_1Q00_1000.xsd">
+    <Identification_Area>
+        <logical_identifier>urn:nasa:pds:context:sample:IGSN?</logical_identifier>
+        <version_id>1.0</version_id>
+        <title>Sample Name</title>
+        <information_model_version>1.26.0.0</information_model_version>
+        <product_class>Product_Context</product_class>
+        <Alias_List>
+            <Alias>
+                <alternate_title>other_ID</alternate_title>
+            </Alias>
+            <Alias>
+                <alternate_title>other_name</alternate_title>
+            </Alias>
+        </Alias_List>
+        <Modification_History>
+            <Modification_Detail>
+                <modification_date>2026-10-14</modification_date>
+                <version_id>1.0</version_id>
+                <description>Initial version.</description>
+            </Modification_Detail>
+        </Modification_History>
+    </Identification_Area>
+    <Discipline_Area>
+        
+    </Discipline_Area>
+    <Target>
+        <name></name>
+        <description>none</description>
+    </Target>
+</Product_Context>

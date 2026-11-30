@@ -117,6 +117,8 @@
         <!--have a look at https://vocabs.ardc.edu.au/viewById/56 or https://isamples.org/metadata_profile_earth_science/earthenv_material_extension_rock_sediment.html-->
     </samp:material_classification>
     <samp:Texture>
+        <!-- the sample context document can record these properties based on whatever preliminary examination of analsys has been done to date when the sample context is registed in pds. The basis for assigning these properties could be asserted as an attributon on the property, or by defining a value object with properties 'value', 'uncertainty', 'basis'.  -->
+            
         <samp:crystallinity>Enumerated: 
             Aphanitic <!--has to do with grain size-->, 
             
@@ -136,8 +138,8 @@
        <!--terms related to clast composition in a fragmental rock-->
             Hyaloclastic, <!--clasts are glass-->
             Lithoclastic, <!-- clasts are rock fragments -->
-            Monomict <!-- fragments are single rock type-->, 
-            Polymict.<!--fragments are different rock types-->
+            Monomict, <!-- fragments are single rock type--> 
+            Polymict <!--fragments are different rock types-->
         </samp:crystallinity>
         <samp:crystal_size_relations> Enumerated: 
             Cemented, <!--orthogonal property, in consolidation state continuum-->
@@ -148,22 +150,22 @@
             Porphyroblastic.
             Phyric, <!--suffix in compositional-textural rock naming, e.g. sanidine-phyric rhyolite-->
             Poikilitic, <!--general term for any large crystal enclosing smaller ones, regardless of mineral species or rock type.-->
-            Ophitic, <!--igneous texture where large pyroxene crystals enclose smaller, randomly oriented plagioclase laths. a specific case of poikilitic texture.-->
+            Ophitic <!--igneous texture where large pyroxene crystals enclose smaller, randomly oriented plagioclase laths. a specific case of poikilitic texture.-->
         </samp:crystal_size_relations>
-            <samp:grain_sorting>Enumerated: 
-                Porphyric, <!--from crystal_size_relations, implies bimodal size distribution and igneous-->
-                Porphyroblastic. <!--from crystal_size_relations, implies bimodal size distribution and metamorphic -->
-                Equigranular, <!--Equigranular from crystal_size_relations,--> 
-                Inequigranular, <!--Heterogranular from crystal_size_relation-->
-                Lithic fragments, <!--lithoclastic? composition description -->
-                Monomineral, <!--composition description-->
-                Polymineral, <!--composition description-->
-                Very Poorly-sorted, <!--implies inequigranular/heterogranular-->
-                Poorly-sorted, <!--implies inequigranular/heterogranular-->
-                Moderately-sorted, 
-                Well-sorted. <!--implies equigranular-->
-                Very well-sorted, <!--implies equigranular-->
-            </samp:grain_sorting>
+        <samp:grain_sorting>Enumerated: 
+            Porphyric, <!--from crystal_size_relations, implies bimodal size distribution and igneous-->
+            Porphyroblastic. <!--from crystal_size_relations, implies bimodal size distribution and metamorphic -->
+            Equigranular, <!--Equigranular from crystal_size_relations,--> 
+            Inequigranular, <!--Heterogranular from crystal_size_relation-->
+            Lithic fragments, <!--lithoclastic? composition description -->
+            Monomineral, <!--composition description-->
+            Polymineral, <!--composition description-->
+            Very Poorly-sorted, <!--implies inequigranular/heterogranular-->
+            Poorly-sorted, <!--implies inequigranular/heterogranular-->
+            Moderately-sorted, 
+            Well-sorted, <!--implies equigranular-->
+            Very well-sorted <!--implies equigranular-->
+        </samp:grain_sorting>
         <samp:spatial_orientation> <!--fabric?--> Enumerated: 
             Planar <!--fabric?-->, 
             - Foliated, <!--?implication that fabric is defined by oriented particles in rock?-->
