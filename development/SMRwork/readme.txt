@@ -3,7 +3,7 @@ This folder contains some text xml instances and templates, compilations of prop
 *** NOTE: the current SAMP IngestLDD is Sample LDD/LDD/Ingest_LDD_SAMPLE_1M00_1000.xml
 *** (2026-10-08). The repo builds for PDS4 IM 1.22.0.0 and 1.27.0.0 (see
 *** pds4_versions.txt), and this IngestLDD validates against both unchanged.
-*** To build it, copy it into src/ with a file name ending in "IngestLDD".
+*** Thomas Cornet (ESA/PSA) manages the IngestLDD and schema generation.
 
 FILES IN THIS FOLDER
 ====================
